@@ -1,0 +1,31 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", sans-serif;
+  --color-primary: #f97316;
+  --color-secondary: #111111;
+  --color-cream: #f5f1ec;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  background-color: #f5f1ec;
+  color: #111111;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: #f97316;
+  color: white;
+}

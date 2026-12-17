@@ -1,0 +1,153 @@
+
+import { useState } from "react";
+import { Link, NavLink } from "react-router-dom";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import logo from "../../assets/logo/Logo-02.png";
+
+const navLinks = [
+  { name: "Home", path: "/" },
+  { name: "About", path: "/about" },
+  { name: "Programs", path: "/programs" },
+  { name: "Contact", path: "/contact" },
+];
+
+const Navbar = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    <header className="fixed top-4 md:top-7 left-0 w-full z-50 px-4 md:px-8">
+      <nav
+        className="
+          relative
+          max-w-[1280px] mx-auto
+          flex items-center justify-between
+          bg-white/95 backdrop-blur-xl
+          rounded-full
+          border border-orange-200/60
+          shadow-[0_8px_30px_rgba(120,60,20,0.12)]
+          px-5 md:px-8 lg:px-12
+          h-[68px] lg:h-[84px]
+        "
+      >
+        {/* Logo */}
+        <div className="flex items-center gap-8 lg:gap-12">
+          <Link
+            to="/"
+            onClick={() => setMenuOpen(false)}
+            className="shrink-0"
+          >
+            <img
+              src={logo}
+              alt="CCWS Academy"
+              className="w-[135px] lg:w-[175px] h-auto object-contain"
+            />
+          </Link>
+
+          {/* Vertical Divider */}
+          <div className="hidden lg:block w-px h-10 bg-gray-200" />
+        </div>
+
+        {/* Desktop Navigation */}
+        <div className="hidden md:flex items-center gap-7 lg:gap-12">
+          {navLinks.map((item) => (
+            <NavLink
+              key={item.name}
+              to={item.path}
+              end={item.path === "/"}
+              className={({ isActive }) =>
+                `relative py-3 text-[15px] lg:text-[17px]
+                font-medium transition-colors duration-300
+                after:absolute after:bottom-0 after:left-0
+                after:h-[2px] after:bg-[#F97316]
+                after:transition-all after:duration-300
+                ${
+                  isActive
+                    ? "text-[#EA580C] after:w-full"
+                    : "text-[#111111] after:w-0 hover:after:w-full hover:text-[#EA580C]"
+                }`
+              }
+            >
+              {item.name}
+            </NavLink>
+          ))}
+        </div>
+
+        {/* Apply Now Button */}
+        <Link
+          to="/apply"
+          className="
+            hidden md:flex items-center justify-center gap-2
+            bg-[#080808] text-white
+            px-6 lg:px-8 py-3
+            rounded-full
+            text-[15px] lg:text-[16px] font-medium
+            hover:bg-[#F97316]
+            transition-all duration-300
+            group shrink-0
+          "
+        >
+          Apply Now
+          <ArrowUpRight
+            size={19}
+            className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          />
+        </Link>
+
+        {/* Mobile Menu Button */}
+        <button
+          type="button"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          className="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-black text-white"
+        >
+          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+
+        {/* Mobile Navigation */}
+        {menuOpen && (
+          <div
+            className="
+              md:hidden absolute top-[calc(100%+12px)]
+              left-0 right-0
+              bg-white rounded-[24px]
+              border border-orange-100
+              shadow-xl p-5
+              flex flex-col gap-2
+            "
+          >
+            {navLinks.map((item) => (
+              <NavLink
+                key={item.name}
+                to={item.path}
+                end={item.path === "/"}
+                onClick={() => setMenuOpen(false)}
+                className={({ isActive }) =>
+                  `px-4 py-3 rounded-xl font-medium transition-colors
+                  ${
+                    isActive
+                      ? "bg-orange-50 text-orange-600"
+                      : "text-black hover:bg-gray-50"
+                  }`
+                }
+              >
+                {item.name}
+              </NavLink>
+            ))}
+
+            <Link
+              to="/apply"
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center justify-center gap-2 bg-black text-white rounded-full py-3 mt-3 hover:bg-orange-500 transition-colors"
+            >
+              Apply Now
+              <ArrowUpRight size={18} />
+            </Link>
+          </div>
+        )}
+      </nav>
+    </header>
+  );
+};
+
+export default Navbar;
