@@ -1,33 +1,60 @@
+import { useState, useEffect, useCallback } from "react";
 import Navbar from "../components/layout/Navbar";
 import About from "../components/home/About";
 import Programs from "../components/home/Programs";
 import WhyChooseAcademy from "../components/home/WhyChooseAcademy";
 import LearningJourney from "../components/home/LearningJourney";
-import ProjectsShowcase from "../components/home/ProjectsShowcase";
+// import ProjectsShowcase from "../components/home/ProjectsShowcase";
 import Footer from "../components/layout/Footer";
 import AcademyCTA from "../components/home/AcademyCTA";
 import TechnologyStack from "../components/home/TechnologyStack";
 import HeroSlider from "../components/home/HeroSlider";
 import AcademyTechnologies from "../components/home/AcademyTechnologies";
 import AcademyWhyChoose from "../components/home/AcademyWhyChoose";
+import Gallery from "../components/home/Gallery";
+import AcademyTestimonials from "../components/home/AcademyTestimonials";
+import FAQ from "../components/home/FAQ";
+import AcademyEnquiryModal from "../components/common/AcademyEnquiryModal";
 
 const Home = () => {
+  const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
+
+  useEffect(() => {
+  const timer = setTimeout(() => {
+    setIsEnquiryOpen(true);
+  }, 1500);
+
+  return () => clearTimeout(timer);
+}, []);
+
+const handleCloseEnquiry = useCallback(() => {
+  setIsEnquiryOpen(false);
+}, []);
+
   return (
     <>
       <Navbar />
       <main>
-        <HeroSlider/>
+        <HeroSlider />
         <About />
         <Programs />
-        <AcademyTechnologies/>
-        <WhyChooseAcademy/>
-        <LearningJourney/>
-        <ProjectsShowcase/>
-        <TechnologyStack/>
-        <AcademyWhyChoose/>
-        <AcademyCTA/>
+        <AcademyTechnologies />
+        <WhyChooseAcademy />
+        <LearningJourney />
+        {/* <ProjectsShowcase/> */}
+        <TechnologyStack />
+        <AcademyWhyChoose />
+        <Gallery />
+        <AcademyTestimonials />
+        <FAQ />
+        <AcademyCTA />
       </main>
-      <Footer/>
+      <Footer />
+
+      <AcademyEnquiryModal
+        isOpen={isEnquiryOpen}
+        onClose={handleCloseEnquiry}
+      />
     </>
   );
 };

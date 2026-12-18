@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -102,15 +102,15 @@ const row1Technologies = [
                     cx="64"
                     cy="64"
                     r="56"
-                    fill="#1F2937"
-                    stroke="#374151"
+                    fill="#F3F4F6"
+                    stroke="#E5E7EB"
                     strokeWidth="4"
                 />
                 <text
                     x="64"
                     y="76"
                     textAnchor="middle"
-                    fill="#FFFFFF"
+                    fill="#141414"
                     fontSize="42"
                     fontWeight="700"
                     letterSpacing="-2"
@@ -345,7 +345,7 @@ const row2Technologies = [
         logo: (
             <svg viewBox="0 0 128 128" className="w-full h-full" aria-hidden="true">
                 <path
-                    fill="#181717"
+                    fill="#FFFFFF"
                     fillRule="evenodd"
                     clipRule="evenodd"
                     d="M64 10a54 54 0 00-17 105c3 1 4-1 4-3v-11c-15 3-18-6-18-6-3-6-6-8-6-8-5-3 0-3 0-3 6 0 9 6 9 6 5 9 14 6 17 5 1-4 2-6 4-8-12-1-25-6-25-27 0-6 2-11 6-15-1-2-3-7 0-15 0 0 5-1 15 6a52 52 0 0128 0c10-7 15-6 15-6 3 8 1 13 0 15 4 4 6 9 6 15 0 21-13 26-25 27 2 2 4 5 4 11v16c0 2 1 4 4 3A54 54 0 0064 10z"
@@ -374,12 +374,10 @@ const TechItem = ({ item }) => (
       h-[62px] sm:h-[68px] lg:h-[76px]
       px-5 sm:px-6 lg:px-7
       rounded-full
-       border border-[#DFE3E8]
-bg-white
-shadow-[0_6px_18px_rgba(0,0,0,0.04)]
+      border border-[#383838]
+      bg-[#222222]
       transition-all duration-300
       hover:border-[#F97316]
-      hover:shadow-[0_8px_22px_rgba(249,115,22,0.13)]
       hover:-translate-y-1
       cursor-default
     "
@@ -403,9 +401,7 @@ shadow-[0_6px_18px_rgba(0,0,0,0.04)]
             className="
         whitespace-nowrap
         text-[13px] sm:text-[15px] lg:text-[17px]
-        font-bold text-[#111111]
-        transition-colors duration-300
-        group-hover:text-[#F97316]
+        font-bold text-white
       "
         >
             {item.name}
@@ -536,7 +532,7 @@ const AcademyTechnologies = () => {
             aria-label="The Technology Ecosystem"
             className="
         relative isolate w-full overflow-hidden
-        bg-[#F0F2F4]
+        bg-[#141414]
         py-9 sm:py-10 lg:py-12
       "
         >
@@ -576,16 +572,16 @@ const AcademyTechnologies = () => {
           -webkit-mask-image: linear-gradient(
             to right,
             transparent,
-            black 5%,
-            black 95%,
+            black 7%,
+            black 93%,
             transparent
           );
 
           mask-image: linear-gradient(
             to right,
             transparent,
-            black 5%,
-            black 95%,
+            black 7%,
+            black 93%,
             transparent
           );
         }
@@ -646,8 +642,8 @@ const AcademyTechnologies = () => {
                         className="
               inline-flex items-center gap-2
               rounded-full
-              border border-[#F97316]/20
-              bg-[#F97316]/[0.06]
+              border border-[#F97316]/35
+              bg-[#1F1F1F]
               px-4 py-1.5
             "
                     >
@@ -676,7 +672,7 @@ const AcademyTechnologies = () => {
             font-extrabold
             leading-[1.15]
             tracking-[-0.045em]
-            text-[#111111]
+            text-[#FFFFFF]
           "
                 >
                     Learn the Tools.{" "}
@@ -691,7 +687,7 @@ const AcademyTechnologies = () => {
             tech-description
             mx-auto mt-3 max-w-[850px]
             text-sm sm:text-base lg:text-[17px]
-            leading-relaxed text-[#666666]
+            leading-relaxed text-[#B5B5B5]
           "
                 >
                     Explore industry-standard technologies and tools
@@ -739,7 +735,7 @@ const AcademyTechnologies = () => {
             inline-flex items-center gap-1.5
             rounded-full px-3 py-1
             text-[11px] font-semibold
-            text-[#777777]
+            text-[#B5B5B5]
             transition-colors
             hover:text-[#F97316]
             focus-visible:outline-2

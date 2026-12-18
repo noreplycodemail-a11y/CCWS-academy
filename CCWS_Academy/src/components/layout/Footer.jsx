@@ -6,6 +6,7 @@ import {
   MapPin,
   Phone,
   Mail,
+  Globe,
   ArrowUp,
   ChevronRight,
 } from "lucide-react";
@@ -13,9 +14,10 @@ import {
 import {
   FaInstagram,
   FaLinkedinIn,
-  FaFacebookF,
   FaYoutube,
 } from "react-icons/fa";
+
+import { FaXTwitter } from "react-icons/fa6";
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -26,32 +28,37 @@ gsap.registerPlugin(ScrollTrigger);
 
 // Contact Details
 const contactDetails = {
-  address: "Lucknow, Uttar Pradesh, India",
-  phone: "",
-  email: "",
+  address:
+    "2nd Floor, D-20, Sarvodaya Nagar, Near Indra Nagar, Lucknow, Uttar Pradesh – 226016",
+  mapUrl:
+    "https://www.google.com/maps/search/?api=1&query=Code+Crafter+Web+Solutions+2nd+Floor+D-20+Sarvodaya+Nagar+Indira+Nagar+Lucknow+226016",
+  phones: ["+91 93369 69289", "+91 88407 00176"],
+  email: "info@codecrafter.co.in",
+  website: "https://www.codecrafter.co.in/",
+  websiteLabel: "www.codecrafter.co.in",
 };
 
-// Social Media Links
+// Social Media Links (verified official company profiles)
 const socialLinks = [
   {
     name: "Instagram",
     icon: FaInstagram,
-    href: "",
+    href: "https://www.instagram.com/codecrafterwebsolutions/",
   },
   {
     name: "LinkedIn",
     icon: FaLinkedinIn,
-    href: "",
+    href: "https://www.linkedin.com/company/code-crafter-web-solutions",
   },
   {
-    name: "Facebook",
-    icon: FaFacebookF,
-    href: "",
+    name: "Twitter (X)",
+    icon: FaXTwitter,
+    href: "https://x.com/CodeCrafterWeb",
   },
   {
     name: "YouTube",
     icon: FaYoutube,
-    href: "",
+    href: "https://www.youtube.com/@CodeCrafterWebSolutions",
   },
 ];
 
@@ -72,6 +79,8 @@ const programs = [
   "Mobile App Development",
   "UI/UX Design",
   "Internship Program",
+  "Python Programming",
+  "Data Structures & Algorithms",
 ];
 
 const Footer = () => {
@@ -173,7 +182,7 @@ const Footer = () => {
       <div className="mx-auto w-full max-w-[1280px] px-4 md:px-8 min-[1344px]:px-0">
 
         {/* Footer Main Content */}
-        <div className="grid grid-cols-1 gap-9 pb-9 pt-10 sm:grid-cols-2 md:pt-12 lg:grid-cols-[1.35fr_0.8fr_1.1fr_1.1fr] lg:gap-8 lg:pb-10">
+        <div className="grid grid-cols-1 gap-8 pb-7 pt-8 sm:grid-cols-2 md:pt-9 lg:grid-cols-[1.3fr_0.75fr_1.05fr_1.2fr] lg:gap-7 lg:pb-8">
 
           {/* ============================= */}
           {/* Column 1 - Logo & Description */}
@@ -189,51 +198,37 @@ const Footer = () => {
               <img
                 src={logo}
                 alt="CCWS Academy"
-                className="h-auto w-[185px] object-contain md:w-[210px]"
+                className="h-auto w-[185px] object-contain md:w-[205px]"
               />
             </Link>
 
-            <p className="mt-5 max-w-[310px] text-[14px] leading-[1.8] text-[#B5B5B5] md:text-[15px]">
+            <p className="mt-4 max-w-[305px] text-[14px] leading-[1.7] text-[#B5B5B5] md:text-[15px]">
               Empowering aspiring developers with practical
               learning, real-world projects and industry-focused
               technology training.
             </p>
 
             {/* Social Media Icons */}
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-3">
 
               {socialLinks.map((social) => {
                 const Icon = social.icon;
 
-                const iconClass =
-                  "group flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-transparent text-white transition-all duration-300 hover:-translate-y-1 hover:border-[#F97316] hover:bg-[#F97316]";
-
-                return social.href ? (
+                return (
                   <a
                     key={social.name}
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.name}
-                    className={iconClass}
+                    title={social.name}
+                    className="group flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-transparent text-white transition-all duration-300 hover:-translate-y-1 hover:border-[#F97316] hover:bg-[#F97316]"
                   >
                     <Icon
                       size={17}
                       className="transition-transform duration-300 group-hover:scale-110"
                     />
                   </a>
-                ) : (
-                  <span
-                    key={social.name}
-                    title={`${social.name} — link coming soon`}
-                    aria-label={`${social.name} — link coming soon`}
-                    className={`${iconClass} cursor-default`}
-                  >
-                    <Icon
-                      size={17}
-                      className="transition-transform duration-300 group-hover:scale-110"
-                    />
-                  </span>
                 );
               })}
 
@@ -250,16 +245,16 @@ const Footer = () => {
               Quick Links
             </h3>
 
-            <div className="mb-5 mt-3 h-[2px] w-8 rounded-full bg-[#F97316]" />
+            <div className="mb-4 mt-2.5 h-[2px] w-8 rounded-full bg-[#F97316]" />
 
-            <ul className="space-y-3.5">
+            <ul className="space-y-2.5">
 
               {quickLinks.map((link) => (
                 <li key={link.name}>
 
                   <Link
                     to={link.path}
-                    className="group inline-flex items-center gap-2 text-[14px] text-[#B5B5B5] transition-colors duration-300 hover:text-[#F97316] md:text-[15px]"
+                    className="group inline-flex items-center gap-2 text-[14px] leading-snug text-[#B5B5B5] transition-colors duration-300 hover:text-[#F97316] md:text-[15px]"
                   >
                     <ChevronRight
                       size={14}
@@ -289,16 +284,16 @@ const Footer = () => {
               Our Programs
             </h3>
 
-            <div className="mb-5 mt-3 h-[2px] w-8 rounded-full bg-[#F97316]" />
+            <div className="mb-4 mt-2.5 h-[2px] w-8 rounded-full bg-[#F97316]" />
 
-            <ul className="space-y-3.5">
+            <ul className="space-y-2">
 
               {programs.map((program) => (
                 <li key={program}>
 
                   <Link
                     to="/programs"
-                    className="group inline-flex items-center gap-2 text-[14px] leading-relaxed text-[#B5B5B5] transition-colors duration-300 hover:text-[#F97316] md:text-[15px]"
+                    className="group inline-flex items-center gap-2 text-[14px] leading-snug text-[#B5B5B5] transition-colors duration-300 hover:text-[#F97316]"
                   >
                     <ChevronRight
                       size={14}
@@ -328,15 +323,15 @@ const Footer = () => {
               Get in Touch
             </h3>
 
-            <div className="mb-5 mt-3 h-[2px] w-8 rounded-full bg-[#F97316]" />
+            <div className="mb-4 mt-2.5 h-[2px] w-8 rounded-full bg-[#F97316]" />
 
-            <div className="space-y-5">
+            <div className="space-y-3">
 
-              {/* Address */}
+              {/* Office Address */}
               <div className="flex items-start gap-3">
 
                 <MapPin
-                  size={19}
+                  size={18}
                   strokeWidth={1.7}
                   className="mt-0.5 shrink-0 text-[#F97316]"
                 />
@@ -344,17 +339,22 @@ const Footer = () => {
                 <div>
 
                   <span className="block text-[13px] font-semibold text-white">
-                    Our Location
+                    Office Address
                   </span>
 
-                  <p className="mt-1 text-[14px] leading-relaxed text-[#B5B5B5]">
+                  <a
+                    href={contactDetails.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-0.5 block text-[13.5px] leading-[1.55] text-[#B5B5B5] transition-colors duration-300 hover:text-[#F97316]"
+                  >
                     {contactDetails.address}
-                  </p>
+                  </a>
 
                 </div>
               </div>
 
-              {/* Phone */}
+              {/* Contact Numbers */}
               <div className="flex items-start gap-3">
 
                 <Phone
@@ -366,33 +366,29 @@ const Footer = () => {
                 <div>
 
                   <span className="block text-[13px] font-semibold text-white">
-                    Admission Helpline
+                    Contact Numbers
                   </span>
 
-                  {contactDetails.phone ? (
-                    <a
-                      href={`tel:${contactDetails.phone.replace(/\s/g, "")}`}
-                      className="mt-1 block text-[14px] text-[#B5B5B5] transition-colors duration-300 hover:text-[#F97316]"
-                    >
-                      {contactDetails.phone}
-                    </a>
-                  ) : (
-                    <Link
-                      to="/contact"
-                      className="mt-1 block text-[14px] text-[#B5B5B5] transition-colors duration-300 hover:text-[#F97316]"
-                    >
-                      Contact Us
-                    </Link>
-                  )}
+                  <div className="mt-0.5 flex flex-col gap-0.5">
+                    {contactDetails.phones.map((phone) => (
+                      <a
+                        key={phone}
+                        href={`tel:${phone.replace(/\s+/g, "")}`}
+                        className="block text-[13.5px] leading-[1.5] text-[#B5B5B5] transition-colors duration-300 hover:text-[#F97316]"
+                      >
+                        {phone}
+                      </a>
+                    ))}
+                  </div>
 
                 </div>
               </div>
 
-              {/* Email */}
+              {/* Email Address */}
               <div className="flex items-start gap-3">
 
                 <Mail
-                  size={19}
+                  size={18}
                   strokeWidth={1.7}
                   className="mt-0.5 shrink-0 text-[#F97316]"
                 />
@@ -400,24 +396,42 @@ const Footer = () => {
                 <div className="min-w-0">
 
                   <span className="block text-[13px] font-semibold text-white">
-                    Email Us
+                    Email Address
                   </span>
 
-                  {contactDetails.email ? (
-                    <a
-                      href={`mailto:${contactDetails.email}`}
-                      className="mt-1 block break-all text-[14px] text-[#B5B5B5] transition-colors duration-300 hover:text-[#F97316]"
-                    >
-                      {contactDetails.email}
-                    </a>
-                  ) : (
-                    <Link
-                      to="/contact"
-                      className="mt-1 block text-[14px] text-[#B5B5B5] transition-colors duration-300 hover:text-[#F97316]"
-                    >
-                      Send an Enquiry
-                    </Link>
-                  )}
+                  <a
+                    href={`mailto:${contactDetails.email}`}
+                    className="mt-0.5 block break-all text-[13.5px] leading-[1.5] text-[#B5B5B5] transition-colors duration-300 hover:text-[#F97316]"
+                  >
+                    {contactDetails.email}
+                  </a>
+
+                </div>
+              </div>
+
+              {/* Parent Company Website */}
+              <div className="flex items-start gap-3">
+
+                <Globe
+                  size={18}
+                  strokeWidth={1.7}
+                  className="mt-0.5 shrink-0 text-[#F97316]"
+                />
+
+                <div className="min-w-0">
+
+                  <span className="block text-[13px] font-semibold text-white">
+                    Parent Company
+                  </span>
+
+                  <a
+                    href={contactDetails.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-0.5 block text-[13.5px] leading-[1.5] text-[#B5B5B5] transition-colors duration-300 hover:text-[#F97316]"
+                  >
+                    {contactDetails.websiteLabel}
+                  </a>
 
                 </div>
               </div>
@@ -434,7 +448,7 @@ const Footer = () => {
         {/* Footer Bottom Section         */}
         {/* ============================= */}
 
-        <div className="footer-bottom flex flex-col items-center justify-between gap-4 py-5 text-center sm:flex-row sm:text-left">
+        <div className="footer-bottom flex flex-col items-center justify-between gap-4 py-4 text-center sm:flex-row sm:text-left">
 
           {/* Copyright */}
           <p className="text-[12px] leading-relaxed text-[#999999] md:text-[13px]">
