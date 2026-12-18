@@ -15,12 +15,13 @@ import {
   Smartphone,
 } from "lucide-react";
 
-import p1Img from "../../assets/images/p1.png";
-import p2Img from "../../assets/images/p2.png";
-import p3Img from "../../assets/images/p3.png";
-import p4Img from "../../assets/images/p4.png";
-import p5Img from "../../assets/images/p5.png";
-import p6Img from "../../assets/images/p6.png";
+import p1Img from "../../assets/images/internship.jpg";
+import p2Img from "../../assets/images/mobile.jpg";
+import p3Img from "../../assets/images/ui-ux.jpg";
+import p4Img from "../../assets/images/python.jpg";
+import p5Img from "../../assets/images/dsa.jpg";
+import p6Img from "../../assets/images/full-stack.jpg";
+import p7Img from "../../assets/images/web.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -55,7 +56,7 @@ const programsData = [
   {
     id: "web-development",
     title: "Web Development",
-    image: p1Img,
+    image: p7Img,
     icon: CodeXml,
     keyTopics: ["HTML", "CSS", "JavaScript", "React"],
     duration: "45 Days",
@@ -395,7 +396,7 @@ flex flex-col overflow-hidden rounded-[20px]
 bg-[#FFFAF6]
 border-[1.5px] border-[#E8C9AF]
 shadow-[0_8px_24px_rgba(120,65,20,0.10)]
-transition-all duration-[400ms] ease-out
+transition-[background-color,border-color,box-shadow,translate] duration-[400ms] ease-out
 hover:-translate-y-1.5
 hover:bg-[#242424]
 hover:border-[#FF7900]
@@ -404,13 +405,13 @@ motion-reduce:transition-colors
 motion-reduce:hover:translate-y-0"
                 >
                   {/* Top Image + Asymmetrical Curved Wave */}
-                  <div className="relative h-[195px] sm:h-[205px] lg:h-[210px] w-full overflow-hidden shrink-0">
+                  <div className="relative h-[165px] sm:h-[168px] lg:h-[170px] w-full overflow-hidden shrink-0">
                     <img
                       src={program.image}
                       alt={program.title}
                       loading="lazy"
                       decoding="async"
-                      className="program-card-image w-full h-full object-cover
+                      className="program-card-image w-full h-full object-cover object-[center_35%]
                       transition-transform duration-[400ms] ease-out
                       group-hover:scale-105
                       motion-reduce:transition-none motion-reduce:group-hover:scale-100"
@@ -421,7 +422,7 @@ motion-reduce:hover:translate-y-0"
                       viewBox="0 0 400 56"
                       preserveAspectRatio="none"
                       aria-hidden="true"
-                      className="pointer-events-none absolute -bottom-[2px] left-0 right-0 z-10 block h-[42px] w-full"
+                      className="pointer-events-none absolute -bottom-[2px] left-0 right-0 z-10 block h-[34px] sm:h-[36px] w-full"
                     >
                       <path
                         d="M 0 10 C 130 4, 240 48, 400 42 L 400 58 L 0 58 Z"
@@ -439,7 +440,7 @@ motion-reduce:hover:translate-y-0"
                   </div>
 
                   {/* Card Content */}
-                  <div className="relative -mt-[2px] z-10 flex flex-1 flex-col bg-[#FFFAF6] px-5 pb-5 pt-[6px] sm:px-6 sm:pb-6 transition-colors duration-[400ms] ease-out group-hover:bg-[#242424]">
+                  <div className="relative -mt-[2px] z-10 flex flex-1 flex-col bg-[#FFFAF6] px-5 pb-5 pt-1 transition-colors duration-[400ms] ease-out group-hover:bg-[#242424]">
                     <Icon
                       size={24}
                       strokeWidth={1.8}
@@ -448,8 +449,8 @@ motion-reduce:hover:translate-y-0"
                     />
 
                     <h3
-                      className="mt-3 font-extrabold text-[#111111]
-                      text-[19px] lg:text-[20px] leading-[1.25] tracking-[-0.02em]
+                      className="mt-2.5 font-extrabold text-[#111111]
+                      text-[20px] lg:text-[21px] leading-[1.22] tracking-[-0.02em]
                       transition-colors duration-[400ms] ease-out
                       group-hover:text-white"
                     >
@@ -457,28 +458,28 @@ motion-reduce:hover:translate-y-0"
                     </h3>
 
                     <div
-                      className="program-card-divider mt-2.5 h-[2.5px] w-8 rounded-full bg-[#FF7900]"
+                      className="program-card-divider mt-2 h-[2.5px] w-8 rounded-full bg-[#FF7900]"
                       aria-hidden="true"
                     />
 
                     {/* Key Topics */}
-                    <div className="mt-4">
+                    <div className="mt-3">
                       <p
-                        className="text-[11px] font-bold tracking-[0.12em] uppercase
+                        className="text-[10.5px] font-bold tracking-[0.12em] leading-tight uppercase
                         text-[#666666] transition-colors duration-[400ms] ease-out
                         group-hover:text-white/60"
                       >
                         KEY TOPICS
                       </p>
 
-                      <div className="mt-2 flex flex-wrap gap-1.5">
+                      <div className="mt-1.5 flex flex-wrap gap-1.5">
                         {program.keyTopics.map((topic) => (
                           <span
                             key={topic}
                             className="inline-flex items-center rounded-full
                             bg-[#FFEBD9] text-[#111111]
                             border border-[#FF7900]/15
-                            px-2.5 py-1 text-[12px] font-semibold leading-none
+                            px-2.5 py-[4px] text-[11.5px] font-semibold leading-none
                             transition-colors duration-[400ms] ease-out
                             group-hover:bg-[#3A2516] group-hover:text-[#FFEBD9]
                             group-hover:border-[#FF7900]/30"
@@ -490,23 +491,23 @@ motion-reduce:hover:translate-y-0"
                     </div>
 
                     {/* Bottom Meta & Action */}
-                    <div className="mt-auto pt-4">
+                    <div className="mt-auto pt-2.5">
                       <div
                         className="h-px w-full bg-black/10 transition-colors duration-[400ms] ease-out group-hover:bg-white/15"
                         aria-hidden="true"
                       />
 
-                      <div className="mt-3.5 grid grid-cols-2 gap-3">
+                      <div className="mt-2.5 grid grid-cols-2 gap-3">
                         <div>
                           <span
-                            className="block text-[11px] font-semibold uppercase tracking-[0.06em]
+                            className="block text-[10.5px] font-semibold uppercase tracking-[0.06em] leading-tight
                             text-[#666666] transition-colors duration-[400ms] ease-out
                             group-hover:text-white/60"
                           >
                             Duration
                           </span>
                           <span
-                            className="mt-0.5 block text-[13.5px] font-bold
+                            className="mt-0.5 block text-[13px] font-bold leading-tight
                             text-[#111111] transition-colors duration-[400ms] ease-out
                             group-hover:text-white"
                           >
@@ -516,14 +517,14 @@ motion-reduce:hover:translate-y-0"
 
                         <div>
                           <span
-                            className="block text-[11px] font-semibold uppercase tracking-[0.06em]
+                            className="block text-[10.5px] font-semibold uppercase tracking-[0.06em] leading-tight
                             text-[#666666] transition-colors duration-[400ms] ease-out
                             group-hover:text-white/60"
                           >
                             Level
                           </span>
                           <span
-                            className="mt-0.5 block text-[13.5px] font-semibold
+                            className="mt-0.5 block text-[13px] font-semibold leading-tight
                             text-[#666666] transition-colors duration-[400ms] ease-out
                             group-hover:text-white/85"
                           >
@@ -532,14 +533,14 @@ motion-reduce:hover:translate-y-0"
                         </div>
                       </div>
 
-                      <div className="mt-4">
+                      <div className="mt-3">
                         <Link
                           to="/programs"
-                          className="inline-flex items-center justify-center gap-2
+                          className="inline-flex h-10 items-center justify-center gap-2
                           rounded-full bg-white text-[#111111]
                           border border-black/10 shadow-[0_4px_14px_rgba(17,17,17,0.06)]
-                          px-5 py-2.5 text-[13.5px] font-bold whitespace-nowrap
-                          transition-all duration-[400ms] ease-out
+                          px-5 text-[13.5px] font-bold whitespace-nowrap
+                          transition-[background-color,border-color,color,box-shadow] duration-[400ms] ease-out
                           group-hover:bg-[#FF7900] group-hover:text-white
                           group-hover:border-[#FF7900] group-hover:shadow-none
                           focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7900]"

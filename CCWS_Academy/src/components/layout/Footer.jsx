@@ -20,7 +20,7 @@ import {
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-import logo from "../../assets/logo/Logo-02.png";
+import logo from "../../assets/logo/white-logo.png";
 
 gsap.registerPlugin(ScrollTrigger);
 

@@ -16,6 +16,7 @@ import {
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import ProjectPreview from "./ProjectPreview";
 
 // Project Images
 import abhikram from "../../assets/images/Abhikarm Architect.webp";
@@ -24,6 +25,12 @@ import perfectAir from "../../assets/images/Perfect Air Solution.webp";
 import gcaaa from "../../assets/images/academy-project-gcaaa-sanitized.webp";
 import python from "../../assets/images/academy-project-python-sanitized.webp";
 import itpi from "../../assets/images/ITPI_Sports.webp";
+// Full Website Screenshots
+import abhikramFull from "../../assets/images/full-projects/abhikarm-frontend.onrender.com_.png";
+
+import unitedFull from "../../assets/images/full-projects/united-infracity.vercel.app_.png";
+
+import itpiFull from "../../assets/images/full-projects/itpi-sports-frontend-fodq.vercel.app_.png";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -33,36 +40,42 @@ const projects = [
     name: "Abhikram Architect",
     category: "Architecture Website",
     image: abhikram,
+    fullImage: abhikramFull,
   },
   {
     id: 2,
     name: "United Infracity Pvt. Ltd.",
     category: "Real Estate Website",
     image: united,
+    fullImage: unitedFull,
   },
   {
     id: 3,
     name: "Perfect Air Solution",
     category: "Corporate Website",
     image: perfectAir,
+    fullImage: null,
   },
   {
     id: 4,
     name: "GCAAA Admin Panel",
     category: "Full Stack Development",
     image: gcaaa,
+    fullImage: null,
   },
   {
     id: 5,
     name: "Python Application",
     category: "Software Development",
     image: python,
+    fullImage: null,
   },
   {
     id: 6,
     name: "ITPI Sports",
     category: "Sports Website",
     image: itpi,
+    fullImage: itpiFull,
   },
 ];
 
@@ -283,28 +296,27 @@ const ProjectsShowcase = () => {
         brightness: 1,
       },
       1: {
-        x: `${offset * 53}%`,
-        scale: 0.78,
-        rotate: offset * -24,
-        opacity: 0.85,
-        brightness: 0.72,
+        x: `${offset * 47}%`,
+        scale: 0.76,
+        rotate: offset * -18,
+        opacity: 0.9,
+        brightness: 0.82,
       },
       2: {
-        x: `${offset * 44}%`,
+        x: `${offset * 38}%`,
         scale: 0.58,
-        rotate: offset * -17,
-        opacity: 0.55,
-        brightness: 0.5,
+        rotate: offset * -12,
+        opacity: 0.75,
+        brightness: 0.72,
       },
       3: {
-        x: `${offset * 35}%`,
+        x: `${offset * 28}%`,
         scale: 0.4,
         rotate: 0,
         opacity: 0,
         brightness: 0.4,
       },
     };
-
     const position = positions[distance];
 
     return {
@@ -483,15 +495,14 @@ const ProjectsShowcase = () => {
                     setActiveIndex(index)
                   }
                   style={getProjectStyle(index)}
-                  className="absolute left-1/2 top-1/2 w-[78%] max-w-[610px] cursor-pointer rounded-xl text-left transition-[transform,opacity,filter] duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F97316] motion-reduce:transition-none sm:w-[65%] lg:w-[48%]"
+                  className="absolute left-1/2 top-1/2 w-[48%] max-w-[610px] cursor-pointer rounded-xl text-left transition-[transform,opacity,filter] duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F97316] motion-reduce:transition-none sm:w-[48%] lg:w-[48%]"
                 >
 
                   <div
-                    className={`project-screen-inner overflow-hidden rounded-xl border bg-[#222222] p-[5px] transition-colors duration-500 ${
-                      isActive
+                    className={`project-screen-inner overflow-hidden rounded-xl border bg-[#222222] p-[5px] transition-colors duration-500 ${isActive
                         ? "border-[#F97316]/80 shadow-[0_20px_65px_rgba(0,0,0,0.45)]"
                         : "border-white/15"
-                    }`}
+                      }`}
                   >
 
                     {/* Browser Frame */}
@@ -514,22 +525,12 @@ const ProjectsShowcase = () => {
                     </div>
 
                     {/* Project Screenshot */}
-                    <div className="relative aspect-[16/9] overflow-hidden rounded-b-lg bg-[#252525]">
-
-                      <img
-                        src={project.image}
-                        alt={`${project.name} project preview`}
-                        loading="lazy"
-                        decoding="async"
-                        draggable={false}
-                        className="h-full w-full object-cover object-top"
-                      />
-
-                      {!isActive && (
-                        <div className="pointer-events-none absolute inset-0 bg-black/10" />
-                      )}
-
-                    </div>
+                    {/* Project Screenshot with Hover Preview */}
+                    <ProjectPreview
+                      project={project}
+                      isActive={isActive}
+                      reducedMotion={reducedMotion}
+                    />
                   </div>
                 </button>
               );
@@ -631,11 +632,10 @@ const ProjectsShowcase = () => {
                 >
 
                   <span
-                    className={`block h-[3px] rounded-full transition-all duration-500 ${
-                      activeIndex === index
+                    className={`block h-[3px] rounded-full transition-all duration-500 ${activeIndex === index
                         ? "w-9 bg-[#F97316]"
                         : "w-4 bg-white/20 hover:bg-white/50"
-                    }`}
+                      }`}
                   />
 
                 </button>
