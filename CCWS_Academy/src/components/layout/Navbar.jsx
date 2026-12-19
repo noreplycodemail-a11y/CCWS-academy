@@ -24,11 +24,11 @@ const Navbar = () => {
     >
       <nav
         className="
-    relative
-    w-[90%] max-w-[1440px] mx-auto
-    flex items-center justify-between
-    h-[68px] lg:h-[84px]
-  "
+          relative
+          w-[90%] max-w-[1440px] mx-auto
+          flex items-center justify-between
+          h-[64px] lg:h-[72px]
+        "
       >
         {/* Logo */}
         <div className="flex items-center gap-8 lg:gap-12">
@@ -40,12 +40,12 @@ const Navbar = () => {
             <img
               src={logo}
               alt="CCWS Academy"
-              className="w-[135px] lg:w-[175px] h-auto object-contain"
+              className="w-[130px] lg:w-[160px] h-auto object-contain"
             />
           </Link>
 
           {/* Vertical Divider */}
-          <div className="hidden lg:block w-px h-10 bg-gray-200" />
+          <div className="hidden lg:block w-px h-8 bg-gray-200" />
         </div>
 
         {/* Desktop Navigation */}
@@ -56,14 +56,15 @@ const Navbar = () => {
               to={item.path}
               end={item.path === "/"}
               className={({ isActive }) =>
-                `relative py-3 text-[15px] lg:text-[17px]
+                `relative py-2.5 text-[15px] lg:text-[17px]
                 font-medium transition-colors duration-300
                 after:absolute after:bottom-0 after:left-0
                 after:h-[2px] after:bg-[#F97316]
                 after:transition-all after:duration-300
-                ${isActive
-                  ? "text-[#EA580C] after:w-full"
-                  : "text-[#111111] after:w-0 hover:after:w-full hover:text-[#EA580C]"
+                ${
+                  isActive
+                    ? "text-[#EA580C] after:w-full"
+                    : "text-[#111111] after:w-0 hover:after:w-full hover:text-[#EA580C]"
                 }`
               }
             >
@@ -78,7 +79,7 @@ const Navbar = () => {
           className="
             hidden md:flex items-center justify-center gap-2
             bg-[#080808] text-white
-            px-6 lg:px-8 py-3
+            px-6 lg:px-8 py-2.5
             rounded-full
             text-[15px] lg:text-[16px] font-medium
             hover:bg-[#F97316]
@@ -87,8 +88,9 @@ const Navbar = () => {
           "
         >
           Apply Now
+
           <ArrowUpRight
-            size={19}
+            size={18}
             className="
               transition-transform duration-300
               group-hover:translate-x-0.5
@@ -132,9 +134,10 @@ const Navbar = () => {
                 onClick={() => setMenuOpen(false)}
                 className={({ isActive }) =>
                   `px-4 py-3 rounded-xl font-medium transition-colors
-                  ${isActive
-                    ? "bg-orange-50 text-orange-600"
-                    : "text-black hover:bg-gray-50"
+                  ${
+                    isActive
+                      ? "bg-orange-50 text-orange-600"
+                      : "text-black hover:bg-gray-50"
                   }`
                 }
               >

@@ -14,6 +14,7 @@ import Gallery from "../components/home/Gallery";
 import AcademyTestimonials from "../components/home/AcademyTestimonials";
 import FAQ from "../components/home/FAQ";
 import AcademyEnquiryModal from "../components/common/AcademyEnquiryModal";
+import AcademyHighlights from "../components/home/AcademyHighlights";
 
 const Home = () => {
   const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
@@ -44,6 +45,7 @@ const Home = () => {
         {/* <ProjectsShowcase /> */}
         <TechnologyStack />
         <AcademyWhyChoose />
+        <AcademyHighlights/>
         <Gallery />
         <AcademyTestimonials />
         <FAQ />

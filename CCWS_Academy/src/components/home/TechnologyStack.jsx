@@ -114,7 +114,10 @@ function TechnologyColumn({
 
         const progress = { value: 0 };
 
+        let disposed = false;
+
         const renderCards = () => {
+            if (disposed || !column.isConnected) return;
             const height = column.clientHeight;
             if (!height || !column.clientWidth) return;
 
@@ -229,7 +232,9 @@ function TechnologyColumn({
         resizeObserver.observe(column);
 
         return () => {
+            disposed = true;
             resizeObserver.disconnect();
+            animationRef.current?.kill();
             ctx.revert();
             animationRef.current = null;
         };
@@ -288,68 +293,48 @@ export default function TechnologyStack() {
     const [paused, setPaused] = useState(false);
 
     useLayoutEffect(() => {
+        const section = sectionRef.current;
+        const developer = developerRef.current;
+        if (!section || !developer) return;
+
+        const headings = section.querySelectorAll(".tech-heading-reveal");
+        const imageWrapper = section.querySelector(".tech-developer-reveal");
         const mm = gsap.matchMedia();
 
-        mm.add(
-            "(prefers-reduced-motion: no-preference)",
-            () => {
-                const ctx = gsap.context(() => {
-                    // Heading Reveal
-                    gsap.fromTo(
-                        ".tech-heading-reveal",
-                        {
-                            y: 30,
-                            opacity: 0,
-                        },
-                        {
-                            y: 0,
-                            opacity: 1,
-                            duration: 0.8,
-                            stagger: 0.12,
-                            ease: "power3.out",
-                            scrollTrigger: {
-                                trigger: sectionRef.current,
-                                start: "top 80%",
-                                once: true,
-                            },
-                        }
-                    );
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
+            const timeline = gsap.timeline({
+                scrollTrigger: {
+                    trigger: section,
+                    start: "top 80%",
+                    end: "bottom top",
+                    once: true,
+                },
+            });
 
-                    // Developer Image Reveal
-                    gsap.fromTo(
-                        ".tech-developer-reveal",
-                        {
-                            scale: 0.9,
-                            opacity: 0,
-                            y: 25,
-                        },
-                        {
-                            scale: 1,
-                            opacity: 1,
-                            y: 0,
-                            duration: 1,
-                            ease: "power3.out",
-                            scrollTrigger: {
-                                trigger: sectionRef.current,
-                                start: "top 75%",
-                                once: true,
-                            },
-                        }
-                    );
-
-                    // Subtle Floating Animation
-                    gsap.to(developerRef.current, {
-                        y: -8,
-                        duration: 2.8,
-                        repeat: -1,
-                        yoyo: true,
-                        ease: "sine.inOut",
-                    });
-                }, sectionRef);
-
-                return () => ctx.revert();
+            if (headings.length) {
+                timeline.fromTo(headings,
+                    { y: 30, opacity: 0 },
+                    { y: 0, opacity: 1, duration: 0.8, stagger: 0.12, ease: "power3.out" },
+                    0
+                );
             }
-        );
+
+            if (imageWrapper) {
+                timeline.fromTo(imageWrapper,
+                    { scale: 0.9, opacity: 0, y: 25 },
+                    { scale: 1, opacity: 1, y: 0, duration: 1, ease: "power3.out" },
+                    0.15
+                );
+            }
+
+            gsap.to(developer, {
+                y: -8,
+                duration: 2.8,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut",
+            });
+        }, section);
 
         return () => mm.revert();
     }, []);
