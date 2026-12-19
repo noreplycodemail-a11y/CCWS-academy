@@ -412,9 +412,9 @@ const LearningJourney = () => {
         <section
             ref={sectionRef}
             id="learning-journey"
-            className="relative w-full overflow-hidden bg-[#F6F3EE] px-4 py-12 md:px-8 md:py-14 lg:py-16"
+            className="relative w-full overflow-hidden bg-[#F6F3EE] py-12 md:py-14 lg:py-16"
         >
-            <div className="relative mx-auto w-full max-w-[1280px]">
+            <div className="relative mx-auto w-[90%] max-w-[1440px]">
 
                 {/* Section Heading */}
                 <div className="relative z-10 text-center">
@@ -445,7 +445,7 @@ const LearningJourney = () => {
                 {/* Learning Roadmap */}
                 <div
                     ref={roadmapRef}
-                    className="relative mt-8 lg:mt-6 lg:h-[380px]"
+                    className="relative w-full mt-8 lg:mt-6 lg:h-[380px]"
                 >
 
                     {/* Desktop Dotted Connecting Path */}

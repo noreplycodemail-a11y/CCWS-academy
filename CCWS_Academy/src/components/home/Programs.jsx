@@ -332,9 +332,9 @@ const Programs = () => {
       ref={sectionRef}
       id="programs"
       className="relative w-full overflow-hidden
-      bg-[#F6F3EE] px-4 md:px-8 pt-8 sm:pt-9 pb-8 sm:pb-10 lg:pb-12"
+      bg-[#F6F3EE] pt-8 sm:pt-9 pb-8 sm:pb-10 lg:pb-12"
     >
-      <div className="mx-auto w-full max-w-[1280px]">
+      <div className="mx-auto w-[90%] max-w-[1440px]">
         {/* ================= SECTION HEADING ================= */}
         <div className="mx-auto max-w-[960px] text-center">
           {/* Eyebrow */}

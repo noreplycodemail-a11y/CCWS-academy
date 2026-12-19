@@ -312,7 +312,7 @@ const AcademyWhyChoose = () => {
       aria-label="Why Choose CCWS Academy"
       className="relative w-full overflow-hidden bg-[#F8F7F3]"
     >
-      <div className="mx-auto w-full max-w-[1360px] px-4 py-9 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
+      <div className="mx-auto w-[90%] max-w-[1440px] py-9 sm:py-10 lg:py-12">
         {/* Centered Heading Area */}
         <div className="mx-auto mb-6 max-w-2xl text-center sm:mb-7">
           <div className="why-eyebrow mb-2.5 inline-flex items-center gap-2 rounded-full border border-[#004654]/15 bg-[#004654]/5 px-3.5 py-1.5">

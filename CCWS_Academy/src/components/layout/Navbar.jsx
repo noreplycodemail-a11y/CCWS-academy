@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -15,19 +14,21 @@ const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="fixed top-4 md:top-7 left-0 w-full z-50 px-4 md:px-8">
+    <header
+      className="
+        sticky top-0 z-50 w-full
+        bg-white
+        border-b border-gray-100
+        shadow-[0_4px_20px_rgba(0,0,0,0.04)]
+      "
+    >
       <nav
         className="
-          relative
-          max-w-[1280px] mx-auto
-          flex items-center justify-between
-          bg-white/95 backdrop-blur-xl
-          rounded-full
-          border border-orange-200/60
-          shadow-[0_8px_30px_rgba(120,60,20,0.12)]
-          px-5 md:px-8 lg:px-12
-          h-[68px] lg:h-[84px]
-        "
+    relative
+    w-[90%] max-w-[1440px] mx-auto
+    flex items-center justify-between
+    h-[68px] lg:h-[84px]
+  "
       >
         {/* Logo */}
         <div className="flex items-center gap-8 lg:gap-12">
@@ -60,10 +61,9 @@ const Navbar = () => {
                 after:absolute after:bottom-0 after:left-0
                 after:h-[2px] after:bg-[#F97316]
                 after:transition-all after:duration-300
-                ${
-                  isActive
-                    ? "text-[#EA580C] after:w-full"
-                    : "text-[#111111] after:w-0 hover:after:w-full hover:text-[#EA580C]"
+                ${isActive
+                  ? "text-[#EA580C] after:w-full"
+                  : "text-[#111111] after:w-0 hover:after:w-full hover:text-[#EA580C]"
                 }`
               }
             >
@@ -89,17 +89,24 @@ const Navbar = () => {
           Apply Now
           <ArrowUpRight
             size={19}
-            className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            className="
+              transition-transform duration-300
+              group-hover:translate-x-0.5
+              group-hover:-translate-y-0.5
+            "
           />
         </Link>
 
         {/* Mobile Menu Button */}
         <button
           type="button"
-          onClick={() => setMenuOpen(!menuOpen)}
+          onClick={() => setMenuOpen((prev) => !prev)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
-          className="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-black text-white"
+          className="
+            md:hidden flex items-center justify-center
+            w-10 h-10 rounded-full bg-black text-white
+          "
         >
           {menuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -108,12 +115,13 @@ const Navbar = () => {
         {menuOpen && (
           <div
             className="
-              md:hidden absolute top-[calc(100%+12px)]
+              md:hidden absolute top-full
               left-0 right-0
-              bg-white rounded-[24px]
-              border border-orange-100
-              shadow-xl p-5
+              bg-white
+              border-t border-gray-100
+              shadow-lg p-5
               flex flex-col gap-2
+              rounded-b-[20px]
             "
           >
             {navLinks.map((item) => (
@@ -124,10 +132,9 @@ const Navbar = () => {
                 onClick={() => setMenuOpen(false)}
                 className={({ isActive }) =>
                   `px-4 py-3 rounded-xl font-medium transition-colors
-                  ${
-                    isActive
-                      ? "bg-orange-50 text-orange-600"
-                      : "text-black hover:bg-gray-50"
+                  ${isActive
+                    ? "bg-orange-50 text-orange-600"
+                    : "text-black hover:bg-gray-50"
                   }`
                 }
               >
@@ -138,7 +145,12 @@ const Navbar = () => {
             <Link
               to="/apply"
               onClick={() => setMenuOpen(false)}
-              className="flex items-center justify-center gap-2 bg-black text-white rounded-full py-3 mt-3 hover:bg-orange-500 transition-colors"
+              className="
+                flex items-center justify-center gap-2
+                bg-black text-white rounded-full
+                py-3 mt-3 hover:bg-orange-500
+                transition-colors
+              "
             >
               Apply Now
               <ArrowUpRight size={18} />

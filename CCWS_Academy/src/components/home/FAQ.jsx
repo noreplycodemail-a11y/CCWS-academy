@@ -212,7 +212,7 @@ const FAQ = () => {
       aria-labelledby="faq-heading"
       className="relative w-full overflow-x-clip bg-[#FCF5ED] py-11 sm:py-12 lg:py-14"
     >
-      <div className="relative mx-auto w-full max-w-[1280px] px-4 md:px-8">
+      <div className="relative mx-auto w-[90%] max-w-[1440px]">
         {/* Subtle Decorative Dashed Curved Lines (Desktop) */}
         <svg
           viewBox="0 0 1200 180"

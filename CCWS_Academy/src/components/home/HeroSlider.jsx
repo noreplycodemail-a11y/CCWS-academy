@@ -44,8 +44,12 @@ export default function HeroSlider() {
   const lastPointerDownAtRef = useRef(0);
 
   const [activeSlide, setActiveSlide] = useState(0);
-  const [isAutoplayStopped, setIsAutoplayStopped] = useState(false);
-  const [isKeyboardFocused, setIsKeyboardFocused] = useState(false);
+  const [isAutoplayStopped, setIsAutoplayStopped] =
+    useState(false);
+
+  const [isKeyboardFocused, setIsKeyboardFocused] =
+    useState(false);
+
   const [isTabHidden, setIsTabHidden] = useState(
     () => document.hidden
   );
@@ -80,7 +84,7 @@ export default function HeroSlider() {
     );
   }, []);
 
-  // Automatic Slide Change (every 6000ms, loops continuously)
+  // Automatic Slide Change
 
   useEffect(() => {
     if (
@@ -149,7 +153,7 @@ export default function HeroSlider() {
     };
   }, []);
 
-  // Smooth Slide Entrance (800ms)
+  // Smooth Slide Entrance
 
   useLayoutEffect(() => {
     if (!slideRef.current || reducedMotion) return;
@@ -208,7 +212,7 @@ export default function HeroSlider() {
     touchStartRef.current = null;
   };
 
-  // Keyboard Navigation & Stop Autoplay Shortcut
+  // Keyboard Navigation
 
   const handleKeyDown = (event) => {
     if (
@@ -235,19 +239,23 @@ export default function HeroSlider() {
     <section
       aria-label="CCWS Academy hero slider"
       aria-roledescription="carousel"
-      className="relative isolate w-full
-      overflow-hidden bg-[#F5F1EC]"
+      className="
+        relative isolate w-full
+        overflow-hidden bg-[#F5F1EC]
+      "
       onPointerDownCapture={() => {
         lastPointerDownAtRef.current = performance.now();
       }}
       onFocusCapture={() => {
         if (
-          performance.now() - lastPointerDownAtRef.current <
+          performance.now() -
+            lastPointerDownAtRef.current <
           300
         ) {
           setIsKeyboardFocused(false);
           return;
         }
+
         setIsKeyboardFocused(true);
       }}
       onBlurCapture={(event) => {
@@ -266,7 +274,7 @@ export default function HeroSlider() {
         touchStartRef.current = null;
       }}
     >
-      {/* Keyboard-Only Autoplay Toggle (hidden unless keyboard-focused) */}
+      {/* Keyboard-Only Autoplay Toggle */}
 
       {!reducedMotion && (
         <button
@@ -274,7 +282,17 @@ export default function HeroSlider() {
           onClick={() =>
             setIsAutoplayStopped((previous) => !previous)
           }
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-28 focus:z-40 focus:rounded-full focus:border focus:border-orange-200 focus:bg-white focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#111111] focus:shadow-md focus:outline-2 focus:outline-offset-2 focus:outline-[#F97316]"
+          className="
+            sr-only focus:not-sr-only
+            focus:absolute focus:left-4 focus:top-4
+            focus:z-40 focus:rounded-full
+            focus:border focus:border-orange-200
+            focus:bg-white focus:px-4 focus:py-2
+            focus:text-xs focus:font-semibold
+            focus:text-[#111111] focus:shadow-md
+            focus:outline-2 focus:outline-offset-2
+            focus:outline-[#F97316]
+          "
         >
           {isAutoplayStopped
             ? "Resume automatic slide rotation"
@@ -290,8 +308,11 @@ export default function HeroSlider() {
         role="group"
         aria-roledescription="slide"
         aria-label={`${activeSlide + 1} of ${slides.length}`}
-        className="relative min-h-[100svh]
-        w-full touch-pan-y"
+        className="
+          relative w-full touch-pan-y
+          min-h-[calc(100svh-68px)]
+          lg:min-h-[max(560px,calc(100svh-84px))]
+        "
       >
         <ActiveComponent />
       </div>
@@ -302,14 +323,16 @@ export default function HeroSlider() {
         type="button"
         onClick={prevSlide}
         aria-label="Previous slide"
-        className="absolute left-3 top-[55%] z-30
-        hidden h-11 w-11 -translate-y-1/2
-        items-center justify-center rounded-full
-        border border-orange-200/60 bg-white/90
-        text-[#111111] shadow-md backdrop-blur-md
-        transition-all duration-300
-        hover:border-orange-500 hover:bg-orange-500
-        hover:text-white lg:flex"
+        className="
+          absolute left-3 top-1/2 z-30
+          hidden h-11 w-11 -translate-y-1/2
+          items-center justify-center rounded-full
+          border border-orange-200/60 bg-white/90
+          text-[#111111] shadow-md backdrop-blur-md
+          transition-all duration-300
+          hover:border-orange-500 hover:bg-orange-500
+          hover:text-white lg:flex
+        "
       >
         <ChevronLeft size={22} />
       </button>
@@ -320,14 +343,16 @@ export default function HeroSlider() {
         type="button"
         onClick={nextSlide}
         aria-label="Next slide"
-        className="absolute right-3 top-[55%] z-30
-        hidden h-11 w-11 -translate-y-1/2
-        items-center justify-center rounded-full
-        border border-orange-200/60 bg-white/90
-        text-[#111111] shadow-md backdrop-blur-md
-        transition-all duration-300
-        hover:border-orange-500 hover:bg-orange-500
-        hover:text-white lg:flex"
+        className="
+          absolute right-3 top-1/2 z-30
+          hidden h-11 w-11 -translate-y-1/2
+          items-center justify-center rounded-full
+          border border-orange-200/60 bg-white/90
+          text-[#111111] shadow-md backdrop-blur-md
+          transition-all duration-300
+          hover:border-orange-500 hover:bg-orange-500
+          hover:text-white lg:flex
+        "
       >
         <ChevronRight size={22} />
       </button>

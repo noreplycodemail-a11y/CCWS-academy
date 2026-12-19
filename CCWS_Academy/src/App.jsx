@@ -12,22 +12,22 @@ function App() {
 
         <Route
           path="/about"
-          element={<div className="pt-36 text-center">About Page</div>}
+          element={<div className="pt-8 text-center">About Page</div>}
         />
 
         <Route
           path="/programs"
-          element={<div className="pt-36 text-center">Programs Page</div>}
+          element={<div className="pt-8 text-center">Programs Page</div>}
         />
 
         <Route
           path="/contact"
-          element={<div className="pt-36 text-center">Contact Page</div>}
+          element={<div className="pt-8 text-center">Contact Page</div>}
         />
 
         <Route
           path="/apply"
-          element={<div className="pt-36 text-center">Apply Now</div>}
+          element={<div className="pt-8 text-center">Apply Now</div>}
         />
       </Routes>
     </BrowserRouter>

@@ -372,7 +372,7 @@ const AcademyTestimonials = () => {
       aria-labelledby="academy-testimonials-heading"
       className="w-full overflow-hidden bg-[#FFF6ED]"
     >
-      <div className="mx-auto w-full max-w-[1280px] px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-12">
+      <div className="mx-auto w-[90%] max-w-[1440px] py-12 sm:py-14 lg:py-12">
         <div className="mx-auto max-w-5xl text-center">
           <div className="testimonial-eyebrow inline-flex items-center gap-2 rounded-full border border-[#F97316]/20 bg-white/70 px-3.5 py-1.5">
             <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#EA580C] text-white"><Quote size={12} /></span>
@@ -423,7 +423,7 @@ const AcademyTestimonials = () => {
             onTouchCancel={() => {
               touchStartXRef.current = null;
             }}
-            className="-my-4 overflow-hidden py-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F97316] sm:-my-5 sm:py-5"
+            className="-mx-3 -my-4 overflow-hidden py-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F97316] sm:-my-5 sm:py-5"
           >
             <div
               ref={trackRef}

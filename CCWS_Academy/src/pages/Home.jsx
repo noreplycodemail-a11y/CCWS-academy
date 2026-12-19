@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback } from "react";
-import Navbar from "../components/layout/Navbar";
 import About from "../components/home/About";
 import Programs from "../components/home/Programs";
 import WhyChooseAcademy from "../components/home/WhyChooseAcademy";
@@ -19,21 +18,22 @@ import AcademyEnquiryModal from "../components/common/AcademyEnquiryModal";
 const Home = () => {
   const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
 
+  // Automatically open enquiry modal after 1.5 seconds
   useEffect(() => {
-  const timer = setTimeout(() => {
-    setIsEnquiryOpen(true);
-  }, 1500);
+    const timer = setTimeout(() => {
+      setIsEnquiryOpen(true);
+    }, 1500);
 
-  return () => clearTimeout(timer);
-}, []);
+    return () => clearTimeout(timer);
+  }, []);
 
-const handleCloseEnquiry = useCallback(() => {
-  setIsEnquiryOpen(false);
-}, []);
+  // Close enquiry modal
+  const handleCloseEnquiry = useCallback(() => {
+    setIsEnquiryOpen(false);
+  }, []);
 
   return (
     <>
-      <Navbar />
       <main>
         <HeroSlider />
         <About />
@@ -41,7 +41,7 @@ const handleCloseEnquiry = useCallback(() => {
         <AcademyTechnologies />
         <WhyChooseAcademy />
         <LearningJourney />
-        {/* <ProjectsShowcase/> */}
+        {/* <ProjectsShowcase /> */}
         <TechnologyStack />
         <AcademyWhyChoose />
         <Gallery />
@@ -49,6 +49,7 @@ const handleCloseEnquiry = useCallback(() => {
         <FAQ />
         <AcademyCTA />
       </main>
+
       <Footer />
 
       <AcademyEnquiryModal

@@ -159,10 +159,10 @@ const About = () => {
       ref={sectionRef}
       id="about"
       className="relative w-full overflow-hidden
-      bg-[#FFF5EE] px-4 md:px-8 pt-16 sm:pt-20 lg:pt-24 pb-8 sm:pb-10"
+      bg-[#FFF5EE] pt-16 sm:pt-20 lg:pt-24 pb-8 sm:pb-10"
     >
       <div
-        className="mx-auto w-full max-w-[1280px]
+        className="mx-auto w-[90%] max-w-[1440px]
         grid grid-cols-1 lg:grid-cols-[52%_48%]
         items-center gap-y-12"
       >
@@ -305,8 +305,8 @@ const About = () => {
         {/* ================= RIGHT IMAGE COMPOSITION ================= */}
 
         <div
-          className="relative w-[96%] max-w-[590px]
-          mx-auto lg:ml-auto lg:mr-2 aspect-[1/1] sm:aspect-[1.05/1]
+          className="relative w-full max-w-[590px]
+          mx-auto lg:ml-auto lg:mr-0 aspect-[1/1] sm:aspect-[1.05/1]
           lg:aspect-[1/1]"
         >
           {/* Orange Outline Circle */}
@@ -435,7 +435,7 @@ const About = () => {
 
       {/* ================= HIGHLIGHTS STRIP ================= */}
       <div
-        className="about-highlights-strip relative mx-auto w-full max-w-[1280px]
+        className="about-highlights-strip relative mx-auto w-[90%] max-w-[1440px]
         mt-12 sm:mt-14 lg:mt-16 overflow-hidden rounded-[20px]
         bg-gradient-to-r from-[#111111] to-[#262626]
         px-6 py-4 sm:px-8 md:px-6 md:py-5 lg:px-10

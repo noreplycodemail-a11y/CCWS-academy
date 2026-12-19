@@ -116,6 +116,7 @@ function TechnologyColumn({
 
         const renderCards = () => {
             const height = column.clientHeight;
+            if (!height || !column.clientWidth) return;
 
             const cardWidth = cards[0]?.offsetWidth || 200;
             const cardHeight = cards[0]?.offsetHeight || 64;
@@ -252,8 +253,8 @@ function TechnologyColumn({
             onMouseLeave={() => setHovered(false)}
             className="
         relative hidden h-[490px]
-        w-full overflow-hidden
-        md:block
+        w-full min-w-0 overflow-hidden
+        lg:block
         motion-reduce:hidden
       "
             role="list"
@@ -359,13 +360,13 @@ export default function TechnologyStack() {
             className="
         relative isolate w-full overflow-hidden
         bg-[#FFF5EC]
-        px-4 py-10
+        py-10
         text-[#111111]
-        md:px-8 md:py-12
+        md:py-12
         lg:py-14
       "
         >
-            <div className="mx-auto max-w-[1280px]">
+            <div className="mx-auto w-[90%] max-w-[1440px]">
 
                 {/* =========================
             SECTION HEADING
@@ -455,10 +456,10 @@ export default function TechnologyStack() {
 
                 <div
                     className="
-            relative mt-4 grid
+            relative mt-4 grid w-full
             grid-cols-1 items-center
-            md:grid-cols-[27%_46%_27%]
-            lg:grid-cols-[26%_48%_26%]
+            md:grid-cols-[minmax(0,1fr)]
+            lg:grid-cols-[minmax(0,26fr)_minmax(0,48fr)_minmax(0,26fr)]
           "
                 >
 
@@ -543,9 +544,9 @@ export default function TechnologyStack() {
                 <div
                     className="
             mt-6 grid grid-cols-2
-            gap-3 md:hidden
+            gap-3 lg:hidden
             motion-reduce:md:grid
-            motion-reduce:md:grid-cols-4
+            md:grid-cols-4
           "
                 >
                     {[

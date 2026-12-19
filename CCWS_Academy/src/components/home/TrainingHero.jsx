@@ -154,12 +154,11 @@ export default function TrainingHero() {
       ref={sectionRef}
       className="relative w-full overflow-x-clip bg-[#FFF5EB]"
     >
-      <div className="relative grid min-h-[100svh] grid-cols-1 lg:grid-cols-[53%_47%]">
-
+<div className="relative grid min-h-[calc(100svh-68px)] lg:min-h-[max(560px,calc(100svh-84px))] grid-cols-1 lg:grid-cols-[53%_47%]">
         {/* ================= LEFT PANEL ================= */}
 
         <div
-          className="relative flex items-center overflow-hidden bg-[#141414] px-5 pt-[104px] pb-10 text-white sm:px-10 sm:pt-[116px] sm:pb-12 lg:pt-[116px] lg:pb-14 lg:pr-10 lg:pl-[max(40px,calc((100vw-1280px)/2))]"
+          className="relative flex items-center overflow-hidden bg-[#141414] px-[5%] py-10 text-white sm:py-12 lg:py-10 lg:pr-10 lg:pl-[max(5vw,calc((100vw-1440px)/2))]"
         >
           {/* Curved Orange Divider */}
 
@@ -187,7 +186,7 @@ export default function TrainingHero() {
 
           {/* Left Content Container */}
 
-          <div className="relative z-10 w-full max-w-[680px]">
+          <div className="relative z-10 w-full max-w-none">
 
             {/* Eyebrow */}
 
@@ -336,7 +335,7 @@ export default function TrainingHero() {
 
         {/* ================= RIGHT PANEL ================= */}
 
-        <div className="relative flex items-center justify-center overflow-visible bg-[#FFF5EB] px-5 pt-16 pb-20 sm:px-10 sm:pt-16 sm:pb-20 lg:pt-[116px] lg:pb-14 lg:pl-8 xl:pl-10 lg:pr-[max(56px,calc((100vw-1280px)/2))]">
+        <div className="relative flex items-center justify-center lg:justify-end overflow-visible bg-[#FFF5EB] px-[5%] pt-12 pb-16 lg:py-10 lg:pl-8 lg:pr-[max(5vw,calc((100vw-1440px)/2))]">
 
           {/* Subtle Background Glow */}
 

@@ -179,7 +179,7 @@ const Footer = () => {
       <div className="footer-top-line absolute left-0 top-0 h-[3px] w-full bg-[#F97316]" />
 
       {/* Main Container */}
-      <div className="mx-auto w-full max-w-[1280px] px-4 md:px-8 min-[1344px]:px-0">
+      <div className="mx-auto w-[90%] max-w-[1440px]">
 
         {/* Footer Main Content */}
         <div className="grid grid-cols-1 gap-8 pb-7 pt-8 sm:grid-cols-2 md:pt-9 lg:grid-cols-[1.3fr_0.75fr_1.05fr_1.2fr] lg:gap-7 lg:pb-8">

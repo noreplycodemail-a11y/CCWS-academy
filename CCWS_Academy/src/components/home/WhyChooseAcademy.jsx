@@ -200,12 +200,11 @@ const WhyChooseAcademy = () => {
       className="
         relative w-full overflow-hidden
         bg-[#FFF8F2]
-        px-4 md:px-8
         py-12 md:py-14 lg:py-16
       "
     >
       {/* Same container width as Navbar */}
-      <div className="relative mx-auto w-full max-w-[1280px]">
+      <div className="relative mx-auto w-[90%] max-w-[1440px]">
         <div
           className="
             grid grid-cols-1 items-center

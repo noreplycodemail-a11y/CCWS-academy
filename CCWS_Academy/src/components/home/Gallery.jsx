@@ -349,9 +349,9 @@ const Gallery = () => {
     <section
       ref={sectionRef}
       id="life-at-ccws"
-      className="relative w-full overflow-x-clip bg-[#FCF6EF] px-4 py-8 sm:py-9 md:px-8 lg:py-10"
+      className="relative w-full overflow-x-clip bg-[#FCF6EF] py-8 sm:py-9 lg:py-10"
     >
-      <div className="mx-auto w-full max-w-[1280px]">
+      <div className="mx-auto w-[90%] max-w-[1440px]">
         {/* Section Header */}
         <div className="mx-auto max-w-[780px] text-center">
           <div className="gallery-heading-reveal mb-2 inline-flex items-center justify-center gap-3">

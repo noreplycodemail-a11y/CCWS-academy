@@ -248,14 +248,14 @@ const AcademyHero = () => {
     return (
         <section
             ref={heroRef}
-            className="relative flex min-h-[100svh] w-full items-center overflow-hidden pt-[98px] pb-12 sm:pt-[112px] sm:pb-14 lg:items-start lg:pt-[clamp(118px,17svh,172px)] lg:pb-12"
+            className="relative flex min-h-[calc(100svh-68px)] lg:min-h-[max(560px,calc(100svh-84px))] w-full items-center overflow-hidden py-10 sm:py-12 lg:py-8"
             style={{
                 background:
                     "linear-gradient(125deg, #FFF5EB 0%, #F8EFE5 52%, #F3E4D5 100%)",
             }}
         >
-            <div className="relative z-10 mx-auto w-full max-w-[1360px] px-4 pt-2 pb-2 sm:px-6 sm:pt-3 sm:pb-2 lg:px-8 lg:py-0">
-                <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-[56%_44%] lg:gap-8 xl:grid-cols-[57%_43%] xl:gap-8">
+            <div className="relative z-10 mx-auto w-[90%] max-w-[1440px] py-2 lg:py-0">
+                <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-[56fr_44fr] lg:gap-8 xl:grid-cols-[57fr_43fr]">
                     <div className="relative z-10">
                         <div className="academy-eyebrow mb-4 sm:mb-5 inline-flex items-center gap-2 rounded-full border border-[#004654]/15 bg-[#004654]/5 px-3.5 py-1.5">
                             <span className="h-2 w-2 rounded-full bg-[#EA580C]" />

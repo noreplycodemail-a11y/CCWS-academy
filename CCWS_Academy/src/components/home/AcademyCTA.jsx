@@ -237,10 +237,10 @@ const AcademyCTA = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full overflow-hidden bg-[#F6F3EE] px-4 py-6 sm:py-7 md:px-8 lg:py-8"
+      className="relative w-full overflow-hidden bg-[#F6F3EE] py-6 sm:py-7 lg:py-8"
     >
       {/* Main Container */}
-      <div className="mx-auto w-full max-w-[1280px]">
+      <div className="mx-auto w-[90%] max-w-[1440px]">
 
         <div className="cta-container relative isolate overflow-hidden rounded-[20px] bg-[#F97316]">
 
