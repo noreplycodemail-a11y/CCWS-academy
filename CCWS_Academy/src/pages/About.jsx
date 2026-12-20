@@ -1,4 +1,6 @@
 import AboutHero from "../components/about/AboutHero";
+import AdmissionCTA from "../components/about/AdmissionCTA";
+import LearningEnvironment from "../components/about/LearningEnvironment";
 import LearningPhilosophy from "../components/about/LearningPhilosophy";
 import MissionVision from "../components/about/MissionVission";
 import OurMentors from "../components/about/OurMentors";
@@ -21,9 +23,9 @@ const About = () => {
 
         {/* Our Mentors */}
 
-        {/* Learning Environment */}
+          <LearningEnvironment/>
 
-        {/* Admission CTA */}
+        <AdmissionCTA/>
       </main>
 
       <Footer />

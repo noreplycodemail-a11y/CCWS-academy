@@ -5,9 +5,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import "@fontsource-variable/plus-jakarta-sans";
 
-import mentor1 from "../../assets/images/faq1.png";
-import mentor2 from "../../assets/images/faq2.png";
-import mentor3 from "../../assets/images/image (11).webp";
+import mentor1 from "../../assets/images/Suresh Kumar.webp";
+import mentor2 from "../../assets/images/Abhay Vishwakarma.webp";
+import mentor3 from "../../assets/images/Irshad Ali.webp";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -23,7 +23,7 @@ const mentors = [
   },
   {
     id: "02",
-    name: "UI/UX Design",
+    name: "Full Stack Development",
     designation: "Design Mentor",
     image: mentor2,
     shape: "rounded-b-[150px] rounded-t-lg",
@@ -32,7 +32,7 @@ const mentors = [
   },
   {
     id: "03",
-    name: "Technology",
+    name: "Mern Stack Development",
     designation: "Technical Mentor",
     image: mentor3,
     shape: "rounded-t-[150px] rounded-b-lg",
