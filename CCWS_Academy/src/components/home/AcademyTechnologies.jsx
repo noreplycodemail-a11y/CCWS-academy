@@ -345,7 +345,7 @@ const row2Technologies = [
         logo: (
             <svg viewBox="0 0 128 128" className="w-full h-full" aria-hidden="true">
                 <path
-                    fill="#FFFFFF"
+                    fill="#181717"
                     fillRule="evenodd"
                     clipRule="evenodd"
                     d="M64 10a54 54 0 00-17 105c3 1 4-1 4-3v-11c-15 3-18-6-18-6-3-6-6-8-6-8-5-3 0-3 0-3 6 0 9 6 9 6 5 9 14 6 17 5 1-4 2-6 4-8-12-1-25-6-25-27 0-6 2-11 6-15-1-2-3-7 0-15 0 0 5-1 15 6a52 52 0 0128 0c10-7 15-6 15-6 3 8 1 13 0 15 4 4 6 9 6 15 0 21-13 26-25 27 2 2 4 5 4 11v16c0 2 1 4 4 3A54 54 0 0064 10z"
@@ -371,14 +371,16 @@ const TechItem = ({ item }) => (
         className="
       group flex shrink-0 items-center justify-center
       gap-3 sm:gap-3.5
-      h-[62px] sm:h-[68px] lg:h-[76px]
+      h-[58px] sm:h-[64px] lg:h-[70px]
       px-5 sm:px-6 lg:px-7
       rounded-full
-      border border-[#383838]
-      bg-[#222222]
-      transition-all duration-300
-      hover:border-[#F97316]
+      border border-[#DED2C4]
+      bg-[#FFFDFA]
+      transition-all duration-300 ease-out
+      hover:border-[#EA580C]
+      hover:bg-[#FFF4E8]
       hover:-translate-y-1
+      hover:shadow-[0_8px_20px_-6px_rgba(234,88,12,0.16)]
       cursor-default
     "
     >
@@ -386,10 +388,10 @@ const TechItem = ({ item }) => (
         <div
             className="
         flex shrink-0 items-center justify-center
-        w-8 h-8
-        sm:w-9 sm:h-9
-        lg:w-11 lg:h-11
-        transition-transform duration-300
+        w-7 h-7
+        sm:w-8 sm:h-8
+        lg:w-10 lg:h-10
+        transition-transform duration-300 ease-out
         group-hover:scale-110
       "
         >
@@ -400,8 +402,8 @@ const TechItem = ({ item }) => (
         <span
             className="
         whitespace-nowrap
-        text-[13px] sm:text-[15px] lg:text-[17px]
-        font-bold text-white
+        text-[13px] sm:text-[15px] lg:text-[16px]
+        font-bold text-[#141414]
       "
         >
             {item.name}
@@ -532,10 +534,61 @@ const AcademyTechnologies = () => {
             aria-label="The Technology Ecosystem"
             className="
         relative isolate w-full overflow-hidden
-        bg-[#141414]
-        py-9 sm:py-10 lg:py-12
+        bg-[#F8F2E9]
+        py-7 sm:py-8 lg:py-9
       "
         >
+            {/* Subtle Dotted Background Texture (Left & Right Edges) */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 w-40 sm:w-56 lg:w-72 opacity-40"
+                style={{
+                    backgroundImage:
+                        "radial-gradient(rgba(20, 20, 20, 0.14) 1px, transparent 1px)",
+                    backgroundSize: "16px 16px",
+                    WebkitMaskImage:
+                        "linear-gradient(to right, black 10%, transparent 100%)",
+                    maskImage:
+                        "linear-gradient(to right, black 10%, transparent 100%)",
+                }}
+            />
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 right-0 w-40 sm:w-56 lg:w-72 opacity-40"
+                style={{
+                    backgroundImage:
+                        "radial-gradient(rgba(20, 20, 20, 0.14) 1px, transparent 1px)",
+                    backgroundSize: "16px 16px",
+                    WebkitMaskImage:
+                        "linear-gradient(to left, black 10%, transparent 100%)",
+                    maskImage:
+                        "linear-gradient(to left, black 10%, transparent 100%)",
+                }}
+            />
+
+            {/* Minimal Curved Decorative Lines (Top-Right Corner) */}
+            <svg
+                aria-hidden="true"
+                viewBox="0 0 280 180"
+                fill="none"
+                className="pointer-events-none absolute -top-2 right-0 w-48 sm:w-64 lg:w-72 text-[#EA580C]/15"
+            >
+                <path
+                    d="M280 16C205 16 144 77 144 152"
+                    stroke="currentColor"
+                    strokeWidth="1.25"
+                />
+                <path
+                    d="M280 48C223 48 176 95 176 152"
+                    stroke="currentColor"
+                    strokeWidth="1"
+                />
+                <path
+                    d="M280 80C240 80 208 112 208 152"
+                    stroke="currentColor"
+                    strokeWidth="1"
+                />
+            </svg>
             <style>{`
         @keyframes academyTechRTL {
           from {
@@ -623,6 +676,7 @@ const AcademyTechnologies = () => {
             {/* Section Heading */}
             <div
                 className="
+          relative z-10
           mx-auto max-w-[1280px]
           px-4 md:px-8
           text-center
@@ -636,47 +690,47 @@ const AcademyTechnologies = () => {
             gap-3 sm:gap-4
           "
                 >
-                    <span className="hidden sm:block h-px w-12 bg-[#F97316]/50" />
+                    <span className="hidden sm:block h-px w-12 bg-[#EA580C]/35" />
 
                     <div
                         className="
               inline-flex items-center gap-2
               rounded-full
-              border border-[#F97316]/35
-              bg-[#1F1F1F]
+              border border-[#E6C4A5]
+              bg-[#FFF5E9]
               px-4 py-1.5
             "
                     >
-                        <span className="h-2 w-2 rounded-full bg-[#F97316]" />
+                        <span className="h-2 w-2 rounded-full bg-[#EA580C]" />
 
                         <span
                             className="
                 text-[10px] sm:text-xs
                 font-bold tracking-[0.12em]
-                text-[#F97316]
+                text-[#EA580C]
               "
                         >
                             THE TECHNOLOGY ECOSYSTEM
                         </span>
                     </div>
 
-                    <span className="hidden sm:block h-px w-12 bg-[#F97316]/50" />
+                    <span className="hidden sm:block h-px w-12 bg-[#EA580C]/35" />
                 </div>
 
                 {/* Main Heading */}
                 <h2
                     className="
-            tech-heading mt-4
-            text-[30px] sm:text-[38px]
-            lg:text-[46px] xl:text-[50px]
+            tech-heading mt-3.5
+            text-[28px] sm:text-[36px]
+            lg:text-[42px] xl:text-[46px]
             font-extrabold
             leading-[1.15]
             tracking-[-0.045em]
-            text-[#FFFFFF]
+            text-[#141414]
           "
                 >
                     Learn the Tools.{" "}
-                    <span className="text-[#F97316]">
+                    <span className="text-[#EA580C]">
                         Build What&apos;s Next.
                     </span>
                 </h2>
@@ -685,9 +739,9 @@ const AcademyTechnologies = () => {
                 <p
                     className="
             tech-description
-            mx-auto mt-3 max-w-[850px]
+            mx-auto mt-2.5 max-w-[850px]
             text-sm sm:text-base lg:text-[17px]
-            leading-relaxed text-[#B5B5B5]
+            leading-relaxed text-[#655F59]
           "
                 >
                     Explore industry-standard technologies and tools
@@ -698,9 +752,9 @@ const AcademyTechnologies = () => {
             {/* Technology Marquee */}
             <div
                 className={`
-          relative mx-auto w-full max-w-[1920px]
-          mt-6 sm:mt-7 lg:mt-8
-          flex flex-col gap-2 sm:gap-3
+          relative z-10 mx-auto w-full max-w-[1920px]
+          mt-5 sm:mt-6 lg:mt-6
+          flex flex-col gap-1.5 sm:gap-2
           ${isPaused ? "academy-tech-paused" : ""}
         `}
             >
@@ -722,7 +776,7 @@ const AcademyTechnologies = () => {
             </div>
 
             {/* Minimal Animation Pause Control */}
-            <div className="academy-tech-pause mt-1 flex justify-center">
+            <div className="academy-tech-pause relative z-10 mt-1 flex justify-center">
                 <button
                     type="button"
                     onClick={() => setIsPaused((prev) => !prev)}
@@ -733,13 +787,14 @@ const AcademyTechnologies = () => {
                     }
                     className="
             inline-flex items-center gap-1.5
-            rounded-full px-3 py-1
+            rounded-full border border-[#DED2C4]
+            bg-[#FFFDFA]/80 px-3.5 py-1
             text-[11px] font-semibold
-            text-[#B5B5B5]
+            text-[#655F59]
             transition-colors
-            hover:text-[#F97316]
+            hover:border-[#EA580C]/50 hover:text-[#EA580C]
             focus-visible:outline-2
-            focus-visible:outline-[#F97316]
+            focus-visible:outline-[#EA580C]
           "
                 >
                     {isPaused ? (

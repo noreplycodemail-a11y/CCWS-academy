@@ -1,11 +1,16 @@
-import React from 'react'
+import ContactHero from "../components/contact/ContactHero";
+import Footer from "../components/layout/Footer";
 
 const Contact = () => {
   return (
-    <div>
-      
-    </div>
-  )
-}
+    <>
+      <main>
+        <ContactHero />
+      </main>
 
-export default Contact
+      <Footer />
+    </>
+  );
+};
+
+export default Contact;

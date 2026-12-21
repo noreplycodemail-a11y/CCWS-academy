@@ -45,7 +45,7 @@ const PythonIcon = ({ className = "", "aria-hidden": ariaHidden = true }) => (
 
 const programsData = [
   {
-    id: "full-stack-development",
+    id: "full-stack",
     title: "Full Stack Development",
     image: p6Img,
     icon: Layers,
@@ -63,7 +63,7 @@ const programsData = [
     level: "To be confirmed",
   },
   {
-    id: "mobile-app-development",
+    id: "mobile-app",
     title: "Mobile App Development",
     image: p2Img,
     icon: Smartphone,
@@ -72,7 +72,7 @@ const programsData = [
     level: "To be confirmed",
   },
   {
-    id: "mern-stack-development",
+    id: "mern-stack",
     title: "MERN Stack Development",
     image: p6Img,
     icon: Database,
@@ -81,7 +81,7 @@ const programsData = [
     level: "To be confirmed",
   },
   {
-    id: "ui-ux-design",
+    id: "ui-ux",
     title: "UI/UX Design",
     image: p3Img,
     icon: PenTool,
@@ -90,7 +90,7 @@ const programsData = [
     level: "To be confirmed",
   },
   {
-    id: "internship-program",
+    id: "internship",
     title: "Internship Program",
     image: p1Img,
     icon: Briefcase,
@@ -99,7 +99,7 @@ const programsData = [
     level: "To be confirmed",
   },
   {
-    id: "python-programming",
+    id: "python",
     title: "Python Programming",
     image: p4Img,
     icon: PythonIcon,
@@ -535,7 +535,7 @@ motion-reduce:hover:translate-y-0"
 
                       <div className="mt-3">
                         <Link
-                          to="/programs"
+                          to={`/programs?course=${program.id}#our-programs`}
                           className="inline-flex h-10 items-center justify-center gap-2
                           rounded-full bg-white text-[#111111]
                           border border-black/10 shadow-[0_4px_14px_rgba(17,17,17,0.06)]

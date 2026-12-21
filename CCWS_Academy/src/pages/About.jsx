@@ -1,6 +1,7 @@
 import AboutHero from "../components/about/AboutHero";
 import AdmissionCTA from "../components/about/AdmissionCTA";
 import LearningEnvironment from "../components/about/LearningEnvironment";
+import AcademyTechnologies from "../components/home/AcademyTechnologies";
 import LearningPhilosophy from "../components/about/LearningPhilosophy";
 import MissionVision from "../components/about/MissionVission";
 import OurMentors from "../components/about/OurMentors";
@@ -16,6 +17,8 @@ const About = () => {
         <OurStory/>
 
         <MissionVision/>
+
+        <AcademyTechnologies/>
 
         <LearningPhilosophy/>
 

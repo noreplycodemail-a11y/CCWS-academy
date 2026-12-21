@@ -4,6 +4,8 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Navbar from "./components/layout/Navbar";
 import Home from "./pages/Home";
 import About from "./pages/About";
+import Programs from "./pages/Program";
+import Contact from "./pages/Contact";
 
 function App() {
   return (
@@ -17,17 +19,10 @@ function App() {
         {/* About Page */}
         <Route path="/about" element={<About />} />
 
-        {/* Programs Page */}
-        <Route
-          path="/programs"
-          element={<div className="pt-8 text-center">Programs Page</div>}
-        />
+           <Route path="/programs" element={<Programs/>} />
 
-        {/* Contact Page */}
-        <Route
-          path="/contact"
-          element={<div className="pt-8 text-center">Contact Page</div>}
-        />
+
+        <Route path="/contact" element={<Contact/>} />
 
         {/* Apply Now Page */}
         <Route

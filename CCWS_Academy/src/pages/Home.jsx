@@ -8,7 +8,6 @@ import Footer from "../components/layout/Footer";
 import AcademyCTA from "../components/home/AcademyCTA";
 import TechnologyStack from "../components/home/TechnologyStack";
 import HeroSlider from "../components/home/HeroSlider";
-import AcademyTechnologies from "../components/home/AcademyTechnologies";
 import AcademyWhyChoose from "../components/home/AcademyWhyChoose";
 import Gallery from "../components/home/Gallery";
 import AcademyTestimonials from "../components/home/AcademyTestimonials";
@@ -37,15 +36,14 @@ const Home = () => {
     <>
       <main>
         <HeroSlider />
+        <AcademyHighlights/>
         <About />
         <Programs />
-        <AcademyTechnologies />
         <WhyChooseAcademy />
         <LearningJourney />
         {/* <ProjectsShowcase /> */}
         <TechnologyStack />
         <AcademyWhyChoose />
-        <AcademyHighlights/>
         <Gallery />
         <AcademyTestimonials />
         <FAQ />
