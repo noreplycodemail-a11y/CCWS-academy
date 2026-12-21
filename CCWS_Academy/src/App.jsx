@@ -1,15 +1,77 @@
 
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom";
+import toast, { ToastBar, Toaster } from "react-hot-toast";
+import { X } from "lucide-react";
 
 import Navbar from "./components/layout/Navbar";
+import AcademyEnquiryModal from "./components/common/AcademyEnquiryModal";
+import {
+  EnquiryModalProvider,
+  useEnquiryModal,
+} from "./context/EnquiryModalContext";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Programs from "./pages/Program";
 import Contact from "./pages/Contact";
 
-function App() {
+const AppContent = () => {
+  const { isEnquiryOpen, closeEnquiry } = useEnquiryModal();
+
   return (
     <BrowserRouter>
+      <Toaster
+        position="top-right"
+        containerStyle={{ top: 88 }}
+        toastOptions={{
+          duration: 4000,
+          style: {
+            background: "#FFFFFF",
+            color: "#141414",
+            borderRadius: "12px",
+            border: "1px solid #E5D8C9",
+            boxShadow: "0 10px 25px -5px rgba(20, 20, 20, 0.08)",
+            fontFamily: "inherit",
+            fontSize: "13.5px",
+            fontWeight: 500,
+            padding: "12px 14px",
+            maxWidth: "380px",
+          },
+          success: {
+            iconTheme: {
+              primary: "#16A34A",
+              secondary: "#FFFFFF",
+            },
+          },
+          error: {
+            iconTheme: {
+              primary: "#DC2626",
+              secondary: "#FFFFFF",
+            },
+          },
+        }}
+      >
+        {(t) => (
+          <ToastBar toast={t}>
+            {({ icon, message }) => (
+              <div className="flex w-full items-center gap-2.5">
+                {icon}
+                <div className="flex-1 leading-snug">{message}</div>
+                {t.type !== "loading" && (
+                  <button
+                    type="button"
+                    onClick={() => toast.dismiss(t.id)}
+                    aria-label="Close notification"
+                    className="shrink-0 rounded-full p-1 text-[#655F59] transition-colors hover:bg-[#F8F3EC] hover:text-[#141414]"
+                  >
+                    <X size={14} />
+                  </button>
+                )}
+              </div>
+            )}
+          </ToastBar>
+        )}
+      </Toaster>
+
       <Navbar />
 
       <Routes>
@@ -19,18 +81,24 @@ function App() {
         {/* About Page */}
         <Route path="/about" element={<About />} />
 
-           <Route path="/programs" element={<Programs/>} />
+        <Route path="/programs" element={<Programs />} />
 
+        <Route path="/contact" element={<Contact />} />
 
-        <Route path="/contact" element={<Contact/>} />
-
-        {/* Apply Now Page */}
-        <Route
-          path="/apply"
-          element={<div className="pt-8 text-center">Apply Now</div>}
-        />
+        {/* Redirect legacy /apply route gracefully */}
+        <Route path="/apply" element={<Navigate to="/" replace />} />
       </Routes>
+
+      <AcademyEnquiryModal isOpen={isEnquiryOpen} onClose={closeEnquiry} />
     </BrowserRouter>
+  );
+};
+
+function App() {
+  return (
+    <EnquiryModalProvider>
+      <AppContent />
+    </EnquiryModalProvider>
   );
 }
 

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEnquiryModal } from "../../context/EnquiryModalContext";
 import "@fontsource-variable/plus-jakarta-sans";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -190,9 +191,10 @@ const AdmissionCTA = () => {
 
             {/* Primary Button */}
 
-            <Link
-              to="/apply"
-              className="admission-button group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full bg-[#141414] px-6 py-3 text-[13px] font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EA580C] sm:text-[14px]"
+            <button
+              type="button"
+              onClick={useEnquiryModal().openEnquiry}
+              className="admission-button group relative inline-flex cursor-pointer items-center justify-center gap-3 overflow-hidden rounded-full bg-[#141414] px-6 py-3 text-[13px] font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EA580C] sm:text-[14px]"
             >
 
               {/* Hover Background */}
@@ -213,7 +215,7 @@ const AdmissionCTA = () => {
                 className="relative z-10 text-[#F97316] transition-all duration-300 group-hover:text-white motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
               />
 
-            </Link>
+            </button>
 
             {/* Secondary Button */}
 

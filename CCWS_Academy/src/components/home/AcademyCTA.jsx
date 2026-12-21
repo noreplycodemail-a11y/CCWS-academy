@@ -2,6 +2,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
+import { useEnquiryModal } from "../../context/EnquiryModalContext";
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -383,10 +384,11 @@ const AcademyCTA = () => {
 
                   <div ref={magneticRef}>
 
-                    <Link
-                      to="/apply"
+                    <button
+                      type="button"
+                      onClick={useEnquiryModal().openEnquiry}
                       aria-label="Apply for admission at CCWS Academy"
-                      className="cta-main-button group relative flex h-[110px] w-[110px] flex-col items-center justify-center gap-2 overflow-hidden rounded-full bg-[#141414] text-white transition-colors duration-500 hover:bg-white hover:text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111111] sm:h-[125px] sm:w-[125px] lg:h-[140px] lg:w-[140px]"
+                      className="cta-main-button group relative flex h-[110px] w-[110px] cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden rounded-full bg-[#141414] text-white transition-colors duration-500 hover:bg-white hover:text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111111] sm:h-[125px] sm:w-[125px] lg:h-[140px] lg:w-[140px]"
                     >
 
                       {/* Arrow Icon */}
@@ -405,7 +407,7 @@ const AcademyCTA = () => {
                         Apply Now
                       </span>
 
-                    </Link>
+                    </button>
 
                   </div>
 

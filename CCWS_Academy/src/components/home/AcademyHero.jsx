@@ -2,6 +2,7 @@ import { useId, useLayoutEffect, useRef } from "react";
 import { ArrowRight, ArrowUpRight, CheckCircle2, Code2 } from "lucide-react";
 import gsap from "gsap";
 import { Link } from "react-router-dom";
+import { useEnquiryModal } from "../../context/EnquiryModalContext";
 
 import studentImg from "../../assets/images/image (11).webp";
 
@@ -289,9 +290,10 @@ const AcademyHero = () => {
                         </p>
 
                         <div className="mt-7 flex flex-wrap items-center gap-3.5 sm:mt-8 sm:gap-4">
-                            <Link
-                                to="/apply"
-                                className="academy-cta-btn group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-[#111111] bg-[#111111] px-7 py-3.5 text-sm leading-5 font-semibold text-white shadow-[0_10px_24px_-10px_rgba(17,17,17,0.32)] transition-[background-color,border-color,color,box-shadow,translate] duration-300 ease-out hover:-translate-y-0.5 hover:border-[#EA580C] hover:bg-[#EA580C] hover:shadow-[0_12px_28px_-8px_rgba(234,88,12,0.42)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
+                            <button
+                                type="button"
+                                onClick={useEnquiryModal().openEnquiry}
+                                className="academy-cta-btn group inline-flex cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-[#111111] bg-[#111111] px-7 py-3.5 text-sm leading-5 font-semibold text-white shadow-[0_10px_24px_-10px_rgba(17,17,17,0.32)] transition-[background-color,border-color,color,box-shadow,translate] duration-300 ease-out hover:-translate-y-0.5 hover:border-[#EA580C] hover:bg-[#EA580C] hover:shadow-[0_12px_28px_-8px_rgba(234,88,12,0.42)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
                             >
                                 Book Free Demo Class
                                 <ArrowUpRight
@@ -299,7 +301,7 @@ const AcademyHero = () => {
                                     aria-hidden="true"
                                     className="shrink-0 text-white transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                                 />
-                            </Link>
+                            </button>
 
                             <Link
                                 to="/programs"

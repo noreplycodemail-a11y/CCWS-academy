@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import logo from "../../assets/logo/Logo-02.png";
+import { useEnquiryModal } from "../../context/EnquiryModalContext";
 
 const navLinks = [
   { name: "Home", path: "/" },
@@ -12,6 +13,7 @@ const navLinks = [
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { openEnquiry } = useEnquiryModal();
 
   return (
     <header
@@ -74,8 +76,9 @@ const Navbar = () => {
         </div>
 
         {/* Apply Now Button */}
-        <Link
-          to="/apply"
+        <button
+          type="button"
+          onClick={openEnquiry}
           className="
             hidden md:flex items-center justify-center gap-2
             bg-[#080808] text-white
@@ -84,7 +87,7 @@ const Navbar = () => {
             text-[15px] lg:text-[16px] font-medium
             hover:bg-[#F97316]
             transition-all duration-300
-            group shrink-0
+            group shrink-0 cursor-pointer
           "
         >
           Apply Now
@@ -97,7 +100,7 @@ const Navbar = () => {
               group-hover:-translate-y-0.5
             "
           />
-        </Link>
+        </button>
 
         {/* Mobile Menu Button */}
         <button
@@ -145,19 +148,22 @@ const Navbar = () => {
               </NavLink>
             ))}
 
-            <Link
-              to="/apply"
-              onClick={() => setMenuOpen(false)}
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                openEnquiry();
+              }}
               className="
                 flex items-center justify-center gap-2
                 bg-black text-white rounded-full
                 py-3 mt-3 hover:bg-orange-500
-                transition-colors
+                transition-colors cursor-pointer
               "
             >
               Apply Now
               <ArrowUpRight size={18} />
-            </Link>
+            </button>
           </div>
         )}
       </nav>

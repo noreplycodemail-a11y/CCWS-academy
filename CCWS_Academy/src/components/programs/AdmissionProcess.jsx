@@ -1,6 +1,6 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEnquiryModal } from "../../context/EnquiryModalContext";
 import {
   Compass,
   MessagesSquare,
@@ -376,9 +376,10 @@ const AdmissionProcess = () => {
             </p>
           </div>
 
-          <Link
-            to="/apply"
-            className="group relative isolate inline-flex w-fit shrink-0 items-center gap-5 overflow-hidden rounded-full bg-[#141414] px-6 py-3.5 text-[13px] font-semibold text-white"
+          <button
+            type="button"
+            onClick={useEnquiryModal().openEnquiry}
+            className="group relative isolate inline-flex w-fit shrink-0 cursor-pointer items-center gap-5 overflow-hidden rounded-full bg-[#141414] px-6 py-3.5 text-[13px] font-semibold text-white"
           >
             <span
               aria-hidden="true"
@@ -391,7 +392,7 @@ const AdmissionProcess = () => {
               size={18}
               className="text-[#F97316] transition-all duration-300 group-hover:text-white motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
             />
-          </Link>
+          </button>
         </div>
 
       </div>

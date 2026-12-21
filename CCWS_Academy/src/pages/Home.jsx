@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useEffect } from "react";
 import About from "../components/home/About";
 import Programs from "../components/home/Programs";
 import WhyChooseAcademy from "../components/home/WhyChooseAcademy";
@@ -12,25 +12,20 @@ import AcademyWhyChoose from "../components/home/AcademyWhyChoose";
 import Gallery from "../components/home/Gallery";
 import AcademyTestimonials from "../components/home/AcademyTestimonials";
 import FAQ from "../components/home/FAQ";
-import AcademyEnquiryModal from "../components/common/AcademyEnquiryModal";
 import AcademyHighlights from "../components/home/AcademyHighlights";
+import { useEnquiryModal } from "../context/EnquiryModalContext";
 
 const Home = () => {
-  const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
+  const { openEnquiry } = useEnquiryModal();
 
   // Automatically open enquiry modal after 1.5 seconds
   useEffect(() => {
     const timer = setTimeout(() => {
-      setIsEnquiryOpen(true);
+      openEnquiry();
     }, 1500);
 
     return () => clearTimeout(timer);
-  }, []);
-
-  // Close enquiry modal
-  const handleCloseEnquiry = useCallback(() => {
-    setIsEnquiryOpen(false);
-  }, []);
+  }, [openEnquiry]);
 
   return (
     <>
@@ -51,11 +46,6 @@ const Home = () => {
       </main>
 
       <Footer />
-
-      <AcademyEnquiryModal
-        isOpen={isEnquiryOpen}
-        onClose={handleCloseEnquiry}
-      />
     </>
   );
 };
