@@ -2,7 +2,7 @@ import { useId, useRef } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { ArrowUpRight, Pencil, Send } from "lucide-react";
+import { ArrowUpRight, Pencil, Send, CodeXml, Sparkles, Laptop, Plus } from "lucide-react";
 import students from "../../assets/images/image (16).webp";
 
 gsap.registerPlugin(useGSAP);
@@ -32,11 +32,12 @@ const Hero = () => {
 
   useGSAP(
     () => {
-      const mm = gsap.matchMedia(heroRef);
+      const mm = gsap.matchMedia(heroRef.current);
 
       mm.add(
         {
           reduceMotion: "(prefers-reduced-motion: reduce)",
+          allowMotion: "(prefers-reduced-motion: no-preference)",
         },
         (context) => {
           const { reduceMotion } = context.conditions;
@@ -255,6 +256,39 @@ const Hero = () => {
             );
           }
 
+          const doodles = heroRef.current.querySelectorAll("[data-hero-doodle]");
+          doodles.forEach((doodle, index) => {
+            tl.from(doodle, {
+              opacity: 0,
+              scale: 0.85,
+              duration: 0.6,
+              clearProps: "opacity,transform",
+            }, 0.85 + index * 0.08);
+            const icon = doodle.firstElementChild;
+            if (icon) {
+              gsap.to(icon, {
+                y: -5,
+                rotation: index % 2 ? -5 : 5,
+                duration: 2.4 + index * 0.2,
+                ease: "sine.inOut",
+                repeat: -1,
+                yoyo: true,
+                delay: 1.5 + index * 0.1,
+              });
+            }
+          });
+
+          if (pencilRef.current?.firstElementChild) {
+            gsap.to(pencilRef.current.firstElementChild, {
+              rotation: 98,
+              duration: 2.8,
+              ease: "sine.inOut",
+              repeat: -1,
+              yoyo: true,
+              delay: 1.5,
+            });
+          }
+
           if (planeIconRef.current) {
             gsap.to(planeIconRef.current, {
               y: -7,
@@ -268,6 +302,7 @@ const Hero = () => {
           }
         }
       );
+      return () => mm.revert();
     },
     { scope: heroRef }
   );
@@ -275,9 +310,12 @@ const Hero = () => {
   return (
     <section
       ref={heroRef}
-      className="relative w-full overflow-hidden
-      bg-[#F6F3EE] min-h-screen
-      lg:min-h-0 lg:h-[100svh]"
+      className="
+    relative w-full overflow-hidden
+    bg-[#F6F3EE]
+    min-h-[calc(100svh-68px)]
+    lg:min-h-0 lg:h-full
+  "
     >
       {/* Top Right Orange Circle */}
       <div
@@ -292,38 +330,47 @@ const Hero = () => {
 
       {/* Main Hero Layout */}
       <div
-        className="relative mx-auto w-[90%] max-w-[1440px]
-        grid grid-cols-1
-        min-h-screen lg:min-h-0
-        grid-rows-[auto_1fr] lg:grid-rows-none
+        className="
+        relative mx-auto w-[90%] max-w-[1440px]
+        grid grid-cols-1 items-center
         lg:grid-cols-[48%_52%]
-        lg:h-full pt-[110px]"
+        lg:h-full
+        py-8 sm:py-10 lg:py-0
+        "
       >
         {/* Left Image Section */}
         <div
-          className="relative order-2 lg:order-1
-          min-h-[340px] sm:min-h-[420px] h-full
-          lg:h-full lg:min-h-0
-          overflow-hidden"
+          className="
+  relative order-2 lg:order-1
+  w-full min-h-[340px] sm:min-h-[420px]
+  lg:min-h-0 lg:h-full
+  lg:self-center overflow-hidden
+"
         >
           {/* Orange Background Circle */}
           <div
             ref={bgCircleRef}
             aria-hidden="true"
-            className="absolute left-0 right-0 mx-auto
-            bottom-[-10%]
-            w-[92%] max-w-[380px] sm:max-w-[460px] md:max-w-[520px]
-            lg:right-auto lg:mx-0 lg:left-0
-            lg:w-[96%] lg:max-w-[680px]
-            aspect-square rounded-full
-            bg-gradient-to-r
-            from-[#FFA500] to-[#FF6500] pointer-events-none"
+            className="
+  absolute left-0 right-0 mx-auto
+  bottom-[-10%]
+  w-[92%] max-w-[380px]
+  sm:max-w-[460px]
+  md:max-w-[520px]
+  lg:right-auto lg:mx-0 lg:left-0
+  lg:w-[98%] lg:max-w-[690px]
+  lg:bottom-[-10%]
+  aspect-square rounded-full
+  bg-gradient-to-r
+  from-[#FFA500] to-[#FF6500]
+  pointer-events-none
+"
           />
 
           {/* Left Dotted Arrow */}
           <svg
-            className="absolute top-3 left-5
-            w-[110px] h-[150px]
+            className="absolute top-[10%] left-[2%]
+            w-[100px] h-[132px]
             z-10 hidden lg:block pointer-events-none"
             viewBox="0 0 150 200"
             fill="none"
@@ -372,30 +419,47 @@ const Hero = () => {
             />
           </svg>
 
+          {/* Coding doodle — above the circle */}
+          <div data-hero-doodle aria-hidden="true"
+            className="absolute right-[5%] top-[8%] z-10 hidden xl:block pointer-events-none text-[#77716B]/70">
+            <CodeXml size={34} strokeWidth={1.3} />
+          </div>
+
+          {/* Small sparkle beside the circle */}
+          <div data-hero-doodle aria-hidden="true"
+            className="absolute left-[1%] bottom-[15%] z-30 hidden xl:block pointer-events-none text-[#EA580C]">
+            <Sparkles size={25} strokeWidth={1.3} />
+          </div>
+
           {/* Students Image */}
           <img
             ref={studentsImgRef}
             src={students}
             alt="CCWS Academy students learning together"
-            className="absolute bottom-0 left-0 right-0 mx-auto
+            className="
+            absolute bottom-0 left-0 right-0 mx-auto
             z-20 w-[92%] sm:w-[80%] h-full
             lg:right-auto lg:mx-0 lg:left-[3%]
             lg:h-[98%] lg:w-[93%]
-            object-contain object-bottom lg:object-left-bottom"
+            lg:bottom-[-3%]
+            object-contain object-bottom
+            lg:object-left-bottom
+            "
             fetchPriority="high"
           />
         </div>
 
         {/* Right Content Section */}
         <div
-          className="relative z-30 order-1 lg:order-2
-          min-w-0 flex flex-col justify-center
-          items-center lg:items-start
-          px-2 sm:px-4
-          lg:pl-[4%] lg:pr-0
-          py-8 sm:py-10 lg:py-0
-          lg:pb-10 xl:pb-14
-          text-center lg:text-left"
+                   className="
+  relative z-30 order-1 lg:order-2
+  min-w-0 flex flex-col justify-center
+  items-center lg:items-start
+  px-2 sm:px-4
+  lg:pl-[4%] lg:pr-0
+  py-8 sm:py-10 lg:py-0
+  text-center lg:text-left
+"
         >
           {/* Eyebrow Tagline */}
           <div className="overflow-hidden mb-3 sm:mb-4">
@@ -550,16 +614,31 @@ const Hero = () => {
         </svg>
       </div>
 
+      {/* Small orange accents in the upper-right empty space */}
+      <div data-hero-doodle aria-hidden="true"
+        className="absolute right-[16%] top-[12%] hidden xl:block pointer-events-none text-[#EA580C]/70">
+        <div className="relative">
+          <Plus size={21} strokeWidth={1.4} />
+          <Plus size={12} strokeWidth={1.4} className="absolute -right-5 top-5" />
+        </div>
+      </div>
+
+      {/* Laptop outline below the content */}
+      <div data-hero-doodle aria-hidden="true"
+        className="absolute bottom-[5%] right-[25%] hidden xl:block pointer-events-none text-[#77716B]/55">
+        <Laptop size={34} strokeWidth={1.2} />
+      </div>
+
       {/* Bottom Right Pencil */}
       <div
         ref={pencilRef}
         aria-hidden="true"
-        className="absolute bottom-6 right-5
-        text-[#B8B8B8]
+        className="absolute bottom-[7%] right-[5%]
+        text-[#77716B]/75
         hidden lg:block pointer-events-none"
       >
         <Pencil
-          size={38}
+          size={32}
           strokeWidth={1.2}
           className="rotate-90"
         />

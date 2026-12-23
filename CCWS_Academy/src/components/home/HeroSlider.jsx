@@ -240,8 +240,9 @@ export default function HeroSlider() {
       aria-label="CCWS Academy hero slider"
       aria-roledescription="carousel"
       className="
-        relative isolate w-full
-        overflow-hidden bg-[#F5F1EC]
+      relative isolate w-full
+      overflow-hidden bg-[#F5F1EC]
+      lg:h-[max(560px,calc(100svh-84px))]
       "
       onPointerDownCapture={() => {
         lastPointerDownAtRef.current = performance.now();
@@ -249,7 +250,7 @@ export default function HeroSlider() {
       onFocusCapture={() => {
         if (
           performance.now() -
-            lastPointerDownAtRef.current <
+          lastPointerDownAtRef.current <
           300
         ) {
           setIsKeyboardFocused(false);
@@ -308,11 +309,11 @@ export default function HeroSlider() {
         role="group"
         aria-roledescription="slide"
         aria-label={`${activeSlide + 1} of ${slides.length}`}
-        className="
-          relative w-full touch-pan-y
-          min-h-[calc(100svh-68px)]
-          lg:min-h-[max(560px,calc(100svh-84px))]
-        "
+         className="
+  relative w-full touch-pan-y
+  min-h-[calc(100svh-68px)]
+  lg:min-h-0 lg:h-full
+"
       >
         <ActiveComponent />
       </div>

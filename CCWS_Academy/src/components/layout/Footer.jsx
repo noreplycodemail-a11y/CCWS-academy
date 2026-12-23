@@ -182,7 +182,7 @@ const Footer = () => {
       <div className="mx-auto w-[90%] max-w-[1440px]">
 
         {/* Footer Main Content */}
-        <div className="grid grid-cols-1 gap-8 pb-7 pt-8 sm:grid-cols-2 md:pt-9 lg:grid-cols-[1.3fr_0.75fr_1.05fr_1.2fr] lg:gap-7 lg:pb-8">
+        <div className="grid grid-cols-1 gap-8 pb-5 pt-6 sm:grid-cols-2 md:pt-7 lg:grid-cols-[1.3fr_0.75fr_1.05fr_1.2fr] lg:gap-7 lg:pb-6">
 
           {/* ============================= */}
           {/* Column 1 - Logo & Description */}
@@ -448,7 +448,7 @@ const Footer = () => {
         {/* Footer Bottom Section         */}
         {/* ============================= */}
 
-        <div className="footer-bottom flex flex-col items-center justify-between gap-4 py-4 text-center sm:flex-row sm:text-left">
+        <div className="footer-bottom flex flex-col items-center justify-between gap-4 py-3 text-center sm:flex-row sm:text-left">
 
           {/* Copyright */}
           <p className="text-[12px] leading-relaxed text-[#999999] md:text-[13px]">

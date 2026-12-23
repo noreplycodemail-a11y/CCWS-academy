@@ -185,12 +185,12 @@ const LearningJourney = () => {
                 const tl = gsap.timeline({
                     scrollTrigger: {
                         trigger: section,
-                        start: "top 75%",
+                        start: "top 85%",
                         once: true,
                     },
                 });
 
-                tl.timeScale(1.4);
+                tl.timeScale(2.4);
 
                 // Section heading reveal
                 tl.to(headings, {
