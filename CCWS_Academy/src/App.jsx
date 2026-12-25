@@ -12,6 +12,12 @@ import {
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Programs from "./pages/Program";
+import CourseDetails from "./pages/offlineCourses/CourseDetails";
+import MERNStackDevelopment from "./pages/offlineCourses/MERNStackDevelopment";
+import ScrollToTop from "./components/common/ScrollToTop";
+import CorporateTraining from "./pages/CorporateTraining";
+import Career from "./pages/Career";
+import HireFromUs from "./pages/HireFromUs";
 import Contact from "./pages/Contact";
 
 const AppContent = () => {
@@ -82,6 +88,18 @@ const AppContent = () => {
         <Route path="/about" element={<About />} />
 
         <Route path="/programs" element={<Programs />} />
+        <Route
+          path="/offline-courses/mern-stack-development"
+          element={<MERNStackDevelopment />}
+        />
+        <Route
+          path="/offline-courses/:courseSlug"
+          element={<CourseDetails />}
+        />
+
+        <Route path="/corporate-training" element={<CorporateTraining />} />
+        <Route path="/career" element={<Career />} />
+        <Route path="/hire-from-us" element={<HireFromUs />} />
 
         <Route path="/contact" element={<Contact />} />
 
@@ -90,6 +108,7 @@ const AppContent = () => {
       </Routes>
 
       <AcademyEnquiryModal isOpen={isEnquiryOpen} onClose={closeEnquiry} />
+      <ScrollToTop />
     </BrowserRouter>
   );
 };

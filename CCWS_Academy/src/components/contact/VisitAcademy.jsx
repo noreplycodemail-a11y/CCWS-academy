@@ -6,14 +6,14 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const ACADEMY_ADDRESS =
-  "2nd Floor, D-20, Sarvodaya Nagar, Near Indra Nagar, Lucknow, Uttar Pradesh – 226016";
+  "Liberty Pant Colony, D20, Avadhpuri, Liberty Colony Park, Sarvodaya Nagar, Indira Nagar, Lucknow, Uttar Pradesh 226016";
 
 const GOOGLE_MAPS_DIRECTIONS_URL =
-  "https://www.google.com/maps/search/?api=1&query=Code+Crafter+Web+Solutions+2nd+Floor+D-20+Sarvodaya+Nagar+Indira+Nagar+Lucknow+226016";
+  "https://www.google.com/maps/search/?api=1&query=Code+Crafter+Web+Solutions+Liberty+Pant+Colony+D20+Avadhpuri+Liberty+Colony+Park+Sarvodaya+Nagar+Indira+Nagar+Lucknow+Uttar+Pradesh+226016";
 
 // Configuration variable for the embedded Google Map (no dedicated pb= embed URL was present in the project)
 const GOOGLE_MAPS_EMBED_URL =
-  "https://maps.google.com/maps?q=Code+Crafter+Web+Solutions+2nd+Floor+D-20+Sarvodaya+Nagar+Indira+Nagar+Lucknow+226016&t=&z=16&ie=UTF8&iwloc=&output=embed";
+  "https://maps.google.com/maps?q=Code+Crafter+Web+Solutions+Liberty+Pant+Colony+D20+Avadhpuri+Liberty+Colony+Park+Sarvodaya+Nagar+Indira+Nagar+Lucknow+Uttar+Pradesh+226016&t=&z=16&ie=UTF8&iwloc=&output=embed";
 
 const VisitAcademy = () => {
   const sectionRef = useRef(null);

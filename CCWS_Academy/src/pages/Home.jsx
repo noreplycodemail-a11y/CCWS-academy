@@ -14,6 +14,7 @@ import AcademyTestimonials from "../components/home/AcademyTestimonials";
 import FAQ from "../components/home/FAQ";
 import AcademyHighlights from "../components/home/AcademyHighlights";
 import { useEnquiryModal } from "../context/EnquiryModalContext";
+import AcademyLocation from "../components/home/AcademyLocation";
 
 const Home = () => {
   const { openEnquiry } = useEnquiryModal();
@@ -42,6 +43,7 @@ const Home = () => {
         <Gallery />
         <AcademyTestimonials />
         <FAQ />
+        <AcademyLocation/>
         <AcademyCTA />
       </main>
 

@@ -29,10 +29,10 @@ gsap.registerPlugin(ScrollTrigger);
 // Contact Details
 const contactDetails = {
   address:
-    "2nd Floor, D-20, Sarvodaya Nagar, Near Indra Nagar, Lucknow, Uttar Pradesh – 226016",
+    "Liberty Pant Colony, D20, Avadhpuri, Liberty Colony Park, Sarvodaya Nagar, Indira Nagar, Lucknow, Uttar Pradesh 226016",
   mapUrl:
-    "https://www.google.com/maps/search/?api=1&query=Code+Crafter+Web+Solutions+2nd+Floor+D-20+Sarvodaya+Nagar+Indira+Nagar+Lucknow+226016",
-  phones: ["+91 93369 69289", "+91 88407 00176"],
+    "https://www.google.com/maps/search/?api=1&query=Code+Crafter+Web+Solutions+Liberty+Pant+Colony+D20+Avadhpuri+Liberty+Colony+Park+Sarvodaya+Nagar+Indira+Nagar+Lucknow+Uttar+Pradesh+226016",
+  phones: ["+91 95111 93573", "+91 95111 93574"],
   email: "info@codecrafter.co.in",
   website: "https://www.codecrafter.co.in/",
   websiteLabel: "www.codecrafter.co.in",
