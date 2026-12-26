@@ -14,11 +14,13 @@ import About from "./pages/About";
 import Programs from "./pages/Program";
 import CourseDetails from "./pages/offlineCourses/CourseDetails";
 import MERNStackDevelopment from "./pages/offlineCourses/MERNStackDevelopment";
+import WebDevelopment from "./pages/offlineCourses/WebDevelopment";
 import ScrollToTop from "./components/common/ScrollToTop";
 import CorporateTraining from "./pages/CorporateTraining";
 import Career from "./pages/Career";
 import HireFromUs from "./pages/HireFromUs";
 import Contact from "./pages/Contact";
+import UIUXDesign from "./pages/offlineCourses/UIUXDesign";
 
 const AppContent = () => {
   const { isEnquiryOpen, closeEnquiry } = useEnquiryModal();
@@ -91,6 +93,15 @@ const AppContent = () => {
         <Route
           path="/offline-courses/mern-stack-development"
           element={<MERNStackDevelopment />}
+        />
+        <Route
+          path="/offline-courses/web-development"
+          element={<WebDevelopment />}
+        />
+
+        <Route
+          path="/offline-courses/ui-ux-design"
+          element={<UIUXDesign />}
         />
         <Route
           path="/offline-courses/:courseSlug"

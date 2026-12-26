@@ -64,6 +64,8 @@ export const getCourseDisplayName = (course) => {
 const dedicatedCoursePaths = {
   "full-stack": "/offline-courses/full-stack-development",
   "mern-stack": "/offline-courses/mern-stack-development",
+  "web-development": "/offline-courses/web-development",
+  "ui-ux": "/offline-courses/ui-ux-design",
 };
 
 export const getCoursePath = (courseId) =>
