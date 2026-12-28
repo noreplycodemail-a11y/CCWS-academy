@@ -66,6 +66,9 @@ const dedicatedCoursePaths = {
   "mern-stack": "/offline-courses/mern-stack-development",
   "web-development": "/offline-courses/web-development",
   "ui-ux": "/offline-courses/ui-ux-design",
+  "mobile-app": "/offline-courses/mobile-app-development",
+  python: "/offline-courses/python-programming",
+  dsa: "/offline-courses/data-structures-algorithms",
 };
 
 export const getCoursePath = (courseId) =>

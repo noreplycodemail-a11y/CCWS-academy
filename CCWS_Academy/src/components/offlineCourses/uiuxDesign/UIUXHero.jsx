@@ -277,7 +277,7 @@ export default function UIUXHero({ onApply }) {
       ref={sectionRef}
       className="relative overflow-hidden bg-[#F5F1EC] text-[#141414]"
     >
-      <div className="mx-auto grid w-[92%] max-w-[1600px] items-center gap-10 py-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12 lg:py-16 xl:py-20">
+      <div className="mx-auto grid w-[92%] max-w-[1440px] items-center gap-10 py-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12 lg:py-16 xl:py-20">
 
         {/* ==================== LEFT CONTENT ==================== */}
 

@@ -812,7 +812,7 @@ export default function MERNCareer() {
       className="relative overflow-hidden bg-white py-8 lg:py-10"
     >
 
-      <div className="mx-auto w-[92%] max-w-[1600px]">
+      <div className="mx-auto w-[92%] max-w-[1440px]">
 
         {/* TOP EYEBROW */}
 

@@ -672,7 +672,7 @@ export default function UIUXHighlights() {
       aria-label="Course Highlights"
       className="bg-[#141414] py-8 text-white sm:py-9 lg:py-10"
     >
-      <div className="mx-auto w-[92%] max-w-[1600px]">
+      <div className="mx-auto w-[92%] max-w-[1440px]">
         {/* Editorial Header */}
         <div className="flex flex-wrap items-center justify-between gap-2 pb-4">
           <span

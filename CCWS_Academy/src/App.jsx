@@ -21,6 +21,9 @@ import Career from "./pages/Career";
 import HireFromUs from "./pages/HireFromUs";
 import Contact from "./pages/Contact";
 import UIUXDesign from "./pages/offlineCourses/UIUXDesign";
+import MobileAppDevelopment from "./pages/offlineCourses/MobileAppDevelopment";
+import PythonProgramming from "./pages/offlineCourses/PythonProgramming";
+import DataStructuresAlgorithms from "./pages/offlineCourses/DataStructuresAlgorithms";
 
 const AppContent = () => {
   const { isEnquiryOpen, closeEnquiry } = useEnquiryModal();
@@ -102,6 +105,18 @@ const AppContent = () => {
         <Route
           path="/offline-courses/ui-ux-design"
           element={<UIUXDesign />}
+        />
+        <Route
+          path="/offline-courses/mobile-app-development"
+          element={<MobileAppDevelopment />}
+        />
+        <Route
+          path="/offline-courses/python-programming"
+          element={<PythonProgramming />}
+        />
+        <Route
+          path="/offline-courses/data-structures-algorithms"
+          element={<DataStructuresAlgorithms />}
         />
         <Route
           path="/offline-courses/:courseSlug"

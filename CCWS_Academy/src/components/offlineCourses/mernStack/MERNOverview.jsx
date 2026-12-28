@@ -724,7 +724,7 @@ const MERNOverview = () => {
             ref={sectionRef}
             className="relative w-full overflow-hidden bg-[#F5F1EC] py-10 lg:py-12"
         >
-            <div className="mx-auto w-[92%] max-w-[1600px]">
+            <div className="mx-auto w-[92%] max-w-[1440px]">
 
                 {/* ========================================
             TOP HEADER

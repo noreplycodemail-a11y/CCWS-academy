@@ -158,7 +158,7 @@ export default function WebDevHighlights() {
       ref={sectionRef}
       className="relative overflow-hidden bg-[#141414] py-8 text-white lg:py-10"
     >
-      <div className="mx-auto w-[92%] max-w-[1600px]">
+      <div className="mx-auto w-[92%] max-w-[1440px]">
 
         {/* Section Header */}
         <div

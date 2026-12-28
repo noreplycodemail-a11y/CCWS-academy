@@ -575,7 +575,7 @@ export default function WebDevOverview() {
       ref={sectionRef}
       className="overflow-hidden bg-white py-10 text-[#141414] lg:py-14"
     >
-      <div className="mx-auto w-[92%] max-w-[1600px]">
+      <div className="mx-auto w-[92%] max-w-[1440px]">
 
         {/* Section Header */}
         <div

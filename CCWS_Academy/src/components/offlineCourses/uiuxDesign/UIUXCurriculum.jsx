@@ -630,7 +630,7 @@ export default function UIUXCurriculum() {
       aria-label="Course Curriculum"
       className="bg-[#F5F1EC] py-10 text-[#141414] sm:py-12"
     >
-      <div className="mx-auto w-[92%] max-w-[1600px]">
+      <div className="mx-auto w-[92%] max-w-[1440px]">
         {/* Editorial Header */}
         <div className="flex flex-wrap items-center justify-between gap-2 pb-4">
           <span

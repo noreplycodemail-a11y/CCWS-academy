@@ -256,7 +256,7 @@ export default function MERNFAQ() {
       id="mern-faq"
       className="overflow-hidden bg-[#F5F1EC] py-8 lg:py-10"
     >
-      <div className="mx-auto w-[92%] max-w-[1600px]">
+      <div className="mx-auto w-[92%] max-w-[1440px]">
 
         {/* ==================== EYEBROW ==================== */}
 
