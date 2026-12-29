@@ -24,6 +24,7 @@ import UIUXDesign from "./pages/offlineCourses/UIUXDesign";
 import MobileAppDevelopment from "./pages/offlineCourses/MobileAppDevelopment";
 import PythonProgramming from "./pages/offlineCourses/PythonProgramming";
 import DataStructuresAlgorithms from "./pages/offlineCourses/DataStructuresAlgorithms";
+import InternshipProgram from "./pages/offlineCourses/InternshipProgram";
 
 const AppContent = () => {
   const { isEnquiryOpen, closeEnquiry } = useEnquiryModal();
@@ -117,6 +118,10 @@ const AppContent = () => {
         <Route
           path="/offline-courses/data-structures-algorithms"
           element={<DataStructuresAlgorithms />}
+        />
+        <Route
+          path="/offline-courses/internship-program"
+          element={<InternshipProgram />}
         />
         <Route
           path="/offline-courses/:courseSlug"

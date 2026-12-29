@@ -69,6 +69,7 @@ const dedicatedCoursePaths = {
   "mobile-app": "/offline-courses/mobile-app-development",
   python: "/offline-courses/python-programming",
   dsa: "/offline-courses/data-structures-algorithms",
+  internship: "/offline-courses/internship-program",
 };
 
 export const getCoursePath = (courseId) =>
