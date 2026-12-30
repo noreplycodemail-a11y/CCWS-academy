@@ -322,7 +322,7 @@ const AcademyCTA = () => {
               <div className="cta-content-reveal mt-4">
 
                 <Link
-                  to="/programs"
+                  to="/offline-program/full-stack-development"
                   className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full border border-[#111111] px-5 py-2.5 text-[12px] font-bold text-[#111111] transition-colors duration-300 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111111] sm:text-[13px]"
                 >
 

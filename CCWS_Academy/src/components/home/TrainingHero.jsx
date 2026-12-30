@@ -15,7 +15,7 @@ import {
   Terminal,
 } from "lucide-react";
 
-import whiteLogo from "../../assets/logo/white-logo.png";
+// import whiteLogo from "../../assets/logo/white-logo.png";
 import classroomTrainingImg from "../../assets/images/image.png";
 
 const benefits = [
@@ -196,7 +196,7 @@ export default function TrainingHero() {
 
             {/* CCWS Academy Logo */}
 
-            <div className="training-content mt-3">
+            {/* <div className="training-content mt-3">
               <div className="relative inline-block select-none">
 
                 <img
@@ -228,7 +228,7 @@ export default function TrainingHero() {
                   <div className="absolute top-0 left-[49.7%] h-[48.5%] w-[16.2%] bg-[#F97316]" />
                 </div>
               </div>
-            </div>
+            </div> */}
 
             {/* Main Heading */}
 
@@ -317,7 +317,7 @@ export default function TrainingHero() {
               </Link>
 
               <Link
-                to="/programs"
+                to="/offline-program/full-stack-development"
                 className="group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/80 bg-transparent px-6 py-3 text-sm leading-5 font-semibold text-white transition-[background-color,border-color,color,translate] duration-300 ease-out hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 View Programs

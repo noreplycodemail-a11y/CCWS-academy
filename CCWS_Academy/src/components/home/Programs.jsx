@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
+import { getCoursePath } from "../../data/navigationData";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowLeft,
@@ -535,7 +536,7 @@ motion-reduce:hover:translate-y-0"
 
                       <div className="mt-3">
                         <Link
-                          to={`/programs?course=${program.id}#our-programs`}
+                          to={getCoursePath(program.id)}
                           className="inline-flex h-10 items-center justify-center gap-2
                           rounded-full bg-white text-[#111111]
                           border border-black/10 shadow-[0_4px_14px_rgba(17,17,17,0.06)]

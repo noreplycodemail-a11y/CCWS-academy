@@ -50,21 +50,20 @@ const socialLinks = [
 const quickLinks = [
   { name: "Home", path: "/" },
   { name: "About Us", path: "/about" },
-  { name: "Our Programs", path: "/programs" },
   { name: "Contact Us", path: "/contact" },
   { name: "Apply Now", path: "/apply" },
 ];
 
 // Programs
 const programs = [
-  "Full Stack Development",
-  "Web Development",
-  "MERN Stack Development",
-  "Mobile App Development",
-  "UI/UX Design",
-  "Internship Program",
-  "Python Programming",
-  "Data Structures & Algorithms",
+  { name: "Full Stack Development", path: "/offline-program/full-stack-development" },
+  { name: "Web Development", path: "/offline-program/web-development" },
+  { name: "MERN Stack Development", path: "/offline-program/mern-stack-development" },
+  { name: "Mobile App Development", path: "/offline-program/mobile-app-development" },
+  { name: "UI/UX Design", path: "/offline-program/ui-ux-design" },
+  { name: "Internship Program", path: "/offline-program/internship-program" },
+  { name: "Python Programming", path: "/offline-program/python-programming" },
+  { name: "Data Structures & Algorithms", path: "/offline-program/data-structures-algorithms" },
 ];
 
 const CODE_SNIPPET = `import { Skills } from "academy";
@@ -358,13 +357,13 @@ const Footer = () => {
             </h3>
             <ul className="mt-4 space-y-2.5">
               {programs.map((program) => (
-                <li key={program}>
+                <li key={program.name}>
                   <Link
-                    to="/programs"
+                    to={program.path}
                     className="group inline-flex items-center gap-1.5 text-sm text-[#AAB3AC] transition-colors duration-300 hover:text-[#F47B20]"
                   >
                     <ChevronRight className="h-3.5 w-3.5 text-[#F47B20] transition-transform duration-300 group-hover:translate-x-1" />
-                    <span>{program}</span>
+                    <span>{program.name}</span>
                   </Link>
                 </li>
               ))}

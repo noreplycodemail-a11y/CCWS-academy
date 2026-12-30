@@ -100,7 +100,7 @@ const MERNHero = () => {
           </Link>
           <span>/</span>
           <Link
-            to="/programs"
+            to="/offline-program/full-stack-development"
             className="hover:text-[#EA580C] transition-colors"
           >
             Offline Courses

@@ -281,7 +281,7 @@ const About = () => {
           {/* Explore Button */}
           <div className="about-reveal mt-8">
             <Link
-              to="/programs"
+              to="/offline-program/full-stack-development"
               className="group inline-flex items-center
               justify-center gap-3 rounded-full
               bg-white text-[#111111]

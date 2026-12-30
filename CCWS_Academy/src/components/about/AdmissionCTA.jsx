@@ -220,7 +220,7 @@ const AdmissionCTA = () => {
             {/* Secondary Button */}
 
             <Link
-              to="/programs"
+              to="/offline-program/full-stack-development"
               className="admission-button group inline-flex items-center gap-2 py-2 text-[13px] font-bold text-[#141414] transition-colors duration-300 hover:text-[#EA580C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EA580C] sm:text-[14px]"
             >
 

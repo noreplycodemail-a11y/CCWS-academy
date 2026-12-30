@@ -3,11 +3,9 @@ import { programsData } from "./programsData";
 export const primaryNavLinks = [
   { name: "Home", path: "/" },
   { name: "About", path: "/about" },
-  { name: "Programs", path: "/programs" },
-  { name: "Offline Courses", path: "/programs", hasMegaMenu: true },
+  { name: "Offline Program", path: "/offline-program/full-stack-development", hasMegaMenu: true },
   { name: "Corporate Training", path: "/corporate-training" },
   { name: "Career", path: "/career" },
-  { name: "Hire From Us", path: "/hire-from-us" },
   { name: "Contact", path: "/contact" },
 ];
 
@@ -62,15 +60,15 @@ export const getCourseDisplayName = (course) => {
 };
 
 const dedicatedCoursePaths = {
-  "full-stack": "/offline-courses/full-stack-development",
-  "mern-stack": "/offline-courses/mern-stack-development",
-  "web-development": "/offline-courses/web-development",
-  "ui-ux": "/offline-courses/ui-ux-design",
-  "mobile-app": "/offline-courses/mobile-app-development",
-  python: "/offline-courses/python-programming",
-  dsa: "/offline-courses/data-structures-algorithms",
-  internship: "/offline-courses/internship-program",
+  "full-stack": "/offline-program/full-stack-development",
+  "mern-stack": "/offline-program/mern-stack-development",
+  "web-development": "/offline-program/web-development",
+  "ui-ux": "/offline-program/ui-ux-design",
+  "mobile-app": "/offline-program/mobile-app-development",
+  python: "/offline-program/python-programming",
+  dsa: "/offline-program/data-structures-algorithms",
+  internship: "/offline-program/internship-program",
 };
 
 export const getCoursePath = (courseId) =>
-  dedicatedCoursePaths[courseId] || `/programs?course=${courseId}#our-programs`;
+  dedicatedCoursePaths[courseId] || "/offline-program/full-stack-development";

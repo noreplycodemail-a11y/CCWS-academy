@@ -537,7 +537,7 @@ const Hero = () => {
           {/* CTA Button */}
           <div ref={ctaRef} className="mt-6 sm:mt-7 lg:mt-8">
             <Link
-              to="/programs"
+              to="/offline-program/full-stack-development"
               className="group inline-flex items-center justify-center gap-2
               bg-[#F97316] hover:bg-[#EA580C]
               text-white font-medium

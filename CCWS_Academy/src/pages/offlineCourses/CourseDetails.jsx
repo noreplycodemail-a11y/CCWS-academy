@@ -21,7 +21,7 @@ const CourseDetails = () => {
   }, [courseSlug]);
 
   if (!course) {
-    return <Navigate to="/programs" replace />;
+    return <Navigate to="/offline-program/full-stack-development" replace />;
   }
 
   return (

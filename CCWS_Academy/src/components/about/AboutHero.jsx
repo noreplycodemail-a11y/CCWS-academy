@@ -206,7 +206,7 @@ const AboutHero = () => {
             {/* CTA Button */}
             <div className="about-hero-button mt-7 lg:mt-8">
               <Link
-                to="/programs"
+                to="/offline-program/full-stack-development"
                 className="group inline-flex items-center justify-center gap-4 rounded-full bg-[#141414] px-6 py-3.5 text-[14px] font-bold text-white transition-colors duration-300 hover:bg-[#EA580C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EA580C] sm:px-7 sm:text-[15px]"
               >
                 Explore Our Programs

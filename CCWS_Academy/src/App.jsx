@@ -11,14 +11,12 @@ import {
 } from "./context/EnquiryModalContext";
 import Home from "./pages/Home";
 import About from "./pages/About";
-import Programs from "./pages/Program";
 import CourseDetails from "./pages/offlineCourses/CourseDetails";
 import MERNStackDevelopment from "./pages/offlineCourses/MERNStackDevelopment";
 import WebDevelopment from "./pages/offlineCourses/WebDevelopment";
 import ScrollToTop from "./components/common/ScrollToTop";
 import CorporateTraining from "./pages/CorporateTraining";
 import Career from "./pages/Career";
-import HireFromUs from "./pages/HireFromUs";
 import Contact from "./pages/Contact";
 import UIUXDesign from "./pages/offlineCourses/UIUXDesign";
 import MobileAppDevelopment from "./pages/offlineCourses/MobileAppDevelopment";
@@ -93,44 +91,59 @@ const AppContent = () => {
         {/* About Page */}
         <Route path="/about" element={<About />} />
 
-        <Route path="/programs" element={<Programs />} />
+        {/* Redirect legacy /programs and /offline-courses routes */}
         <Route
-          path="/offline-courses/mern-stack-development"
+          path="/programs"
+          element={<Navigate to="/offline-program/full-stack-development" replace />}
+        />
+        <Route
+          path="/offline-courses"
+          element={<Navigate to="/offline-program/full-stack-development" replace />}
+        />
+        <Route
+          path="/offline-courses/*"
+          element={<Navigate to="/offline-program/full-stack-development" replace />}
+        />
+        <Route
+          path="/offline-program"
+          element={<Navigate to="/offline-program/full-stack-development" replace />}
+        />
+        <Route
+          path="/offline-program/mern-stack-development"
           element={<MERNStackDevelopment />}
         />
         <Route
-          path="/offline-courses/web-development"
+          path="/offline-program/web-development"
           element={<WebDevelopment />}
         />
 
         <Route
-          path="/offline-courses/ui-ux-design"
+          path="/offline-program/ui-ux-design"
           element={<UIUXDesign />}
         />
         <Route
-          path="/offline-courses/mobile-app-development"
+          path="/offline-program/mobile-app-development"
           element={<MobileAppDevelopment />}
         />
         <Route
-          path="/offline-courses/python-programming"
+          path="/offline-program/python-programming"
           element={<PythonProgramming />}
         />
         <Route
-          path="/offline-courses/data-structures-algorithms"
+          path="/offline-program/data-structures-algorithms"
           element={<DataStructuresAlgorithms />}
         />
         <Route
-          path="/offline-courses/internship-program"
+          path="/offline-program/internship-program"
           element={<InternshipProgram />}
         />
         <Route
-          path="/offline-courses/:courseSlug"
+          path="/offline-program/:courseSlug"
           element={<CourseDetails />}
         />
 
         <Route path="/corporate-training" element={<CorporateTraining />} />
         <Route path="/career" element={<Career />} />
-        <Route path="/hire-from-us" element={<HireFromUs />} />
 
         <Route path="/contact" element={<Contact />} />
 

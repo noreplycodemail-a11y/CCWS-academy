@@ -304,7 +304,7 @@ const AcademyHero = () => {
                             </button>
 
                             <Link
-                                to="/programs"
+                                to="/offline-program/full-stack-development"
                                 className="academy-cta-btn group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-[#111111] bg-transparent px-7 py-3.5 text-sm leading-5 font-semibold text-[#111111] transition-[background-color,border-color,color,box-shadow,translate] duration-300 ease-out hover:-translate-y-0.5 hover:border-[#111111] hover:bg-[#111111] hover:text-white hover:shadow-[0_10px_24px_-10px_rgba(17,17,17,0.28)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
                             >
                                 Explore Courses
